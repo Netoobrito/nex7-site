@@ -1,0 +1,10 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {ThemeProvider} from './components/Theme';
+import App from './App';
+import './styles/base.css';
+import './styles/project-previews.css';
+import './styles/home.css';
+import './styles/demo.css';
+import './styles/showcase.css';
+createRoot(document.getElementById('root')).render(<ThemeProvider><App/></ThemeProvider>);
