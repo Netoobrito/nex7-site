@@ -52,3 +52,16 @@
 @media(min-width:761px){.aura-home .hero{padding-top:148px}.aura-home .hero-showcase{margin-top:39px}}
 @media(max-width:760px){.aura-home{padding-top:8px}.aura-home .site-header{margin-top:0}}
 @media(max-width:500px){.aura-home .console-view-head h2{font-size:19px}}
+
+/* Marca em partículas: fica parada atrás do conteúdo durante a rolagem */
+.aura-home{isolation:isolate}
+.logo-particles{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:.6}
+:root[data-theme=dark] .logo-particles{opacity:.95}
+.aura-home .projects-section,.aura-home .about-section{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+
+/* Barra de vidro */
+.aura-home .site-nav{--glass:color-mix(in srgb,#fff 58%,transparent);--glass-edge:#ffffffd9;--glass-line:#b9c9e480;position:relative;color:var(--text);background:linear-gradient(180deg,#ffffff4d,transparent 60%),var(--glass);border-color:var(--glass-line);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 -1px 0 #ffffff40,0 10px 34px #1a3a7a24}
+:root[data-theme=dark] .aura-home .site-nav{--glass:color-mix(in srgb,#0e1a30 46%,transparent);--glass-edge:#ffffff38;--glass-line:#a9c4ff2e;background:linear-gradient(180deg,#ffffff14,transparent 60%),var(--glass);-webkit-backdrop-filter:blur(14px) saturate(180%) brightness(.6);backdrop-filter:blur(14px) saturate(180%) brightness(.6);box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 -1px 0 #ffffff0d,0 12px 36px #0006}
+.aura-home .site-nav .nav-links{color:color-mix(in srgb,var(--text) 86%,transparent)}
+.aura-home .nav-actions .icon-button{border-color:var(--glass-line)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.aura-home .site-nav,:root[data-theme=dark] .aura-home .site-nav{background:var(--card)}}
