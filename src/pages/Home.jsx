@@ -1,9 +1,10 @@
 import React,{useState} from 'react';
-import {ArrowUpRight,ArrowRight,ArrowDown,Menu,X,Globe,LayoutDashboard,Bot,MessageCircle,Workflow,Layers,PanelsTopLeft,CalendarDays,Users,Package,CheckCircle2,Code2,Mail,ShieldCheck,Zap,LineChart,ClipboardCheck,Lightbulb,Check,Plus,Minus} from 'lucide-react';
+import {ArrowUpRight,ArrowDown,Menu,X,Globe,LayoutDashboard,Bot,MessageCircle,Workflow,Layers,PanelsTopLeft,CalendarDays,Users,Package,CheckCircle2,Code2,ShieldCheck,LineChart,ClipboardCheck,Lightbulb,Plus,Minus} from 'lucide-react';
 import {services,projects,categories,company} from '../data/catalog';
 import {Logo,Button,Field,Modal} from '../components/UI';
 import {ThemeToggle} from '../components/Theme';
 import ProjectPreview from '../components/ProjectPreview';
+import ServiceVisual from '../components/ServiceVisual';
 import HeroSeven from '../components/HeroSeven';
 import LogoParticles from '../components/LogoParticles';
 import RevealText from '../components/RevealText';
@@ -30,14 +31,6 @@ const brothers=[
  {first:'Edvaldo',last:'Neto',role:'Cofundador da NEX7',photo:edvaldoPhoto,size:908,bio:'Graduando em *Ciência da Computação* pela Faculdade Maurício de Nassau, em Recife, apaixonado por tecnologia, design e inovação. Atua também como *designer gráfico*, possuindo conhecimentos em desenvolvimento de interfaces, experiência do usuário (UX) e usabilidade de sites e aplicativos. Cofundador da NEX7, busca unir *criatividade, tecnologia e estratégia* para desenvolver soluções digitais modernas, intuitivas e funcionais, proporcionando experiências que conectam pessoas e negócios.'},
 ];
 function BrothersSection(){const [open,setOpen]=useState(null);return <section id="sobre" className="section about-section"><div className="container"><div className="brothers-head"><div><span className="section-label">Sobre a NEX7</span><h2>Dois irmãos.<br/><em>Uma mesma visão.</em></h2></div><p>Acreditamos que tecnologia deve simplificar vidas e ajudar negócios a crescer.</p></div><div className={'brothers'+(open===null?'':' has-open open-'+open)}>{brothers.map((b,i)=>{const active=open===i;return <React.Fragment key={b.first}><div className={'brother-card'+(active?' is-open':'')}><div className="brother-stage" aria-hidden="true"><svg viewBox={SEVEN_X+' 0 '+SEVEN_W+' '+SEVEN_H}>{SEVEN.map((p,k)=><polygon key={k} points={p.join(' ')}/>)}</svg></div><div className="brother-photo"><img src={b.photo} width={b.size} height={b.size} loading="lazy" alt={'Retrato de '+b.first+' '+b.last}/></div><h3><button type="button" aria-expanded={active} aria-controls={'irmao-'+i} onClick={()=>setOpen(active?null:i)}><span>{b.first} <strong>{b.last}</strong></span></button></h3><span className="brother-more" aria-hidden="true"><b>{active?'Fechar':'Conhecer'}</b><Plus size={17}/></span></div><div className={'brother-bio'+(active?' is-open':'')} id={'irmao-'+i}><div><div className="brother-bio-inner"><strong className="brother-role">{b.role}</strong><RevealText shown={active}>{b.bio}</RevealText></div></div></div></React.Fragment>})}</div><div className="values">{['Inovação prática','Personalização','Transparência','Parceria'].map(t=><div key={t}><CheckCircle2 size={19}/><strong>{t}</strong></div>)}</div></div></section>}
-function ServiceVisual({index}){const list=[
- <div className="sv-web"><div className="sv-browser"><i/><i/><i/><span>empresa.com</span></div><div className="sv-web-body"><div><b>Seu negócio<br/>online.</b><small>Serviços e contato</small><span>Conhecer <ArrowUpRight size={10}/></span></div><div><Globe size={27}/><div/></div></div></div>,
- <div className="sv-dash"><div><span>Visão geral</span><b>Gestão centralizada</b></div><div className="sv-bars">{[30,50,45,75,63,90,78].map((v,i)=><i key={i} style={{height:v+'%'}}/>)}</div></div>,
- <div className="sv-chat"><div><Bot size={17}/><b>Next Assist</b></div><span>Como posso ajudar?</span><span>Preciso de suporte.</span></div>,
- <div className="sv-chat sv-whatsapp"><div><MessageCircle size={17}/><b>Atendimento</b></div><span>Olá! Escolha uma opção.</span><span>Consultar pedido</span></div>,
- <div className="sv-flow"><span><Mail size={21}/><small>Receber</small></span><ArrowRight size={16}/><span><Zap size={21}/><small>Processar</small></span><ArrowRight size={16}/><span><Check size={21}/><small>Concluir</small></span></div>,
- <div className="sv-integrations"><span><Layers size={20}/> Aplicativos</span><span><Workflow size={20}/> Fluxos</span><span><Bot size={20}/> Agentes</span></div>
-];return <div aria-hidden="true" className={'service-visual visual-'+index}>{list[index]}</div>}
 export default function Home(){const [menu,setMenu]=useState(false),[filter,setFilter]=useState('todos'),[service,setService]=useState(''),[message,setMessage]=useState(null),[copied,setCopied]=useState(false),[openFaq,setOpenFaq]=useState(0);
  const handleService=t=>setService(t);
  const contactSubmit=e=>{e.preventDefault();const data=new FormData(e.currentTarget);setCopied(false);setMessage('Olá, NEX7! Gostaria de conversar sobre um projeto.\n\nNome: '+data.get('name')+'\nE-mail: '+data.get('email')+'\nEmpresa: '+(data.get('company')||'Não informada')+'\nProjeto: '+service+'\n\n'+data.get('message'))};
