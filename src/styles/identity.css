@@ -62,3 +62,13 @@
 }
 @media(max-width:500px){.aura-home .hero-actions{margin-inline:0;max-width:none;justify-content:stretch}}
 :root:not([data-theme=dark]) .aura-home .service-icon,:root:not([data-theme=dark]) .aura-home .process-big-icon{background:#fff}
+
+/* Contraste de peso: a frase entra fina e a palavra principal fecha bem grossa */
+.aura-home .hero h1,.aura-home h2{font-weight:260;letter-spacing:-.04em}
+.aura-home .hero h1 em,.aura-home h2 em{font-weight:880;letter-spacing:-.035em}
+.aura-home h3{font-weight:760}
+.aura-home .hero-copy>p,.aura-home .about-content>p,.aura-home .contact-grid>div>p{font-family:var(--wide);font-stretch:106%;font-weight:330}
+.aura-home .service-body p,.aura-home .process-steps p{font-family:var(--wide);font-stretch:104%;font-weight:360}
+.aura-home .process-number{font-family:var(--wide);font-stretch:125%;font-weight:260;font-size:22px}
+.aura-home .hero-copy>p{max-width:520px}
+.aura-home .about-content h2{font-size:clamp(26px,3vw,42px)}
