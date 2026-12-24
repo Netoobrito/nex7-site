@@ -71,4 +71,28 @@
 .aura-home .service-body p,.aura-home .process-steps p{font-family:var(--wide);font-stretch:104%;font-weight:360}
 .aura-home .process-number{font-family:var(--wide);font-stretch:125%;font-weight:260;font-size:22px}
 .aura-home .hero-copy>p{max-width:520px}
-.aura-home .about-content h2{font-size:clamp(26px,3vw,42px)}
+
+/* Dois irmãos: retratos recortados que saem por cima do painel azul */
+.brothers-head{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:end;margin-bottom:26px}
+.aura-home .brothers-head h2{font-size:clamp(27px,3.5vw,50px)}
+.brothers-head p{font-family:var(--wide);font-stretch:106%;font-weight:330;font-size:17px;line-height:1.6;max-width:430px;justify-self:end}
+.brothers{--cut:64px;--rise:84px;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.brothers li{position:relative;height:clamp(440px,46vw,610px);overflow:hidden;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
+.brother-stage{position:absolute;inset:var(--rise) 0 0;overflow:hidden;background:radial-gradient(ellipse 75% 65% at 50% 38%,#3f7bff,#0040fc 58%,#0030c4);clip-path:polygon(var(--cut) 0,100% 0,100% 100%,0 100%,0 calc(var(--cut)*.93))}
+.brother-stage svg{position:absolute;top:7%;left:-9%;width:118%;fill:#fff;opacity:.13;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.brother-photo{position:absolute;inset:0;overflow:hidden}
+.brother-photo img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.brother-photo:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#04091acc 75%)}
+.brothers li:hover img{transform:translateX(-50%) scale(1.025)}
+.brothers li:hover svg{transform:translateX(3%)}
+.aura-home .brothers h3{position:absolute;left:30px;bottom:28px;margin:0;color:#fff;font-size:clamp(24px,2.9vw,40px);font-weight:260;letter-spacing:-.035em;line-height:1}
+.brothers h3 strong{display:block;font-weight:880}
+.aura-home .about-section .values{grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:30px}
+@media(max-width:760px){
+ .brothers-head{grid-template-columns:1fr;gap:16px;margin-bottom:12px}
+ .brothers-head p{justify-self:start;font-size:16px}
+ .brothers{--cut:44px;--rise:56px;grid-template-columns:1fr;gap:10px}
+ .brothers li{height:min(112vw,520px)}
+ .aura-home .brothers h3{left:20px;bottom:20px;font-size:30px}
+ .aura-home .about-section .values{grid-template-columns:1fr 1fr;gap:14px}
+}
