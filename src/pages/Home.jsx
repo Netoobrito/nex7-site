@@ -14,10 +14,10 @@ import wenderPhoto from '../assets/equipe/wender-filho.webp';
 import edvaldoPhoto from '../assets/equipe/edvaldo-neto.webp';
 const nav=[['Soluções','servicos'],['Projetos','projetos'],['Processo','processo'],['Sobre nós','sobre']];
 const process=[
- {title:'Descobrir',sub:'Entendemos sua necessidade'},
- {title:'Planejar',sub:'Definimos escopo e protótipo'},
- {title:'Construir',sub:'Desenvolvemos e testamos'},
- {title:'Evoluir',sub:'Entregamos e acompanhamos'},
+ {title:'Descobrir',sub:'Entendemos sua necessidade',text:'Conversamos para entender o seu negócio, o que atrapalha hoje e o que você espera do projeto. *É a hora de trazer ideias, dúvidas e exemplos.*'},
+ {title:'Planejar',sub:'Definimos escopo e protótipo',text:'Organizamos o que vai ser feito e em que ordem. *Você vê um protótipo das telas* e pede ajustes antes de começarmos a construir.'},
+ {title:'Construir',sub:'Desenvolvemos e testamos',text:'O protótipo vira um produto que funciona. *Você acompanha o andamento*, e testamos tudo no computador e no celular.'},
+ {title:'Evoluir',sub:'Entregamos e acompanhamos',text:'Colocamos o projeto no ar e mostramos como usar. *Suporte e melhorias são combinados* de acordo com o que você precisar.'},
 ];
 const faq=[
  ['Quanto custa um projeto?','Depende do escopo e das integrações. Conte sua ideia e preparamos uma proposta.'],
@@ -25,7 +25,7 @@ const faq=[
  ['Os projetos do portfólio são de clientes?','Não. São demonstrações com marcas e dados fictícios.'],
  ['Há manutenção após a entrega?','Sim. Suporte e melhorias são combinados conforme o projeto.'],
 ];
-function ProcessSection(){return <section className="section process-section" id="processo"><div className="container"><div className="section-head centered"><h2>Da ideia à <em>entrega.</em></h2></div><ProcessLine steps={process}/></div></section>}
+function ProcessSection(){return <section className="section process-section" id="processo"><div className="container"><div className="section-head centered"><h2>Da ideia à <em>entrega.</em></h2><p>Toque em uma etapa para saber mais.</p></div><ProcessLine steps={process}/></div></section>}
 const brothers=[
  {first:'Wender',last:'Filho',role:'Cofundador da NEX7',photo:wenderPhoto,size:940,bio:'Graduando em *Sistemas de Informação* pela Universidade Federal Rural de Pernambuco (UFRPE), apaixonado por tecnologia, inovação e desenvolvimento de software. Possui conhecimentos em *desenvolvimento web, automação de processos e inteligência artificial*, com foco em soluções digitais que transformam desafios empresariais em oportunidades. Cofundador da NEX7, busca conectar *tecnologia e negócios* por meio de soluções modernas, eficientes e personalizadas.'},
  {first:'Edvaldo',last:'Neto',role:'Cofundador da NEX7',photo:edvaldoPhoto,size:908,bio:'Graduando em *Ciência da Computação* pela Faculdade Maurício de Nassau, em Recife, apaixonado por tecnologia, design e inovação. Atua também como *designer gráfico*, possuindo conhecimentos em desenvolvimento de interfaces, experiência do usuário (UX) e usabilidade de sites e aplicativos. Cofundador da NEX7, busca unir *criatividade, tecnologia e estratégia* para desenvolver soluções digitais modernas, intuitivas e funcionais, proporcionando experiências que conectam pessoas e negócios.'},

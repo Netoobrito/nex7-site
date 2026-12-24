@@ -100,3 +100,10 @@
 .aura-home .linha7 h3{margin:0 0 6px;font-family:var(--wide);font-stretch:125%;font-size:clamp(20px,2vw,25px);line-height:1.15;letter-spacing:-.02em;font-weight:300;transition:font-weight .5s,color .5s}
 .linha7 p{margin:0;font-family:var(--wide);font-size:15px;font-weight:360;line-height:1.45}
 .aura-home .linha7 .ativa h3{font-weight:760;color:var(--text)}
+.linha7-topo{position:relative}.linha7 h3 button{display:flex;align-items:center;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer;white-space:nowrap}
+.linha7 h3 button:after{content:"";position:absolute;inset:-12px -8px -8px}.linha7 h3 button:focus-visible{outline:0}.linha7 h3 button:focus-visible:after{outline:2px solid var(--brand);outline-offset:2px}
+.linha7 h3 svg{position:static;flex:none;color:var(--brand);stroke-width:2.6;transition:transform .5s cubic-bezier(.2,.7,.2,1)}.linha7 h3 svg path{stroke:currentColor;stroke-width:inherit}
+.linha7-topo:hover h3{color:var(--brand)!important}.linha7-topo:hover svg{transform:rotate(90deg)}.linha7 .aberta h3 svg{transform:rotate(135deg)}
+.linha7-mais{overflow:hidden}.linha7-mais>div{padding:14px 0 10px}
+.linha7 .reveal-text{margin:0;font-size:15.5px;line-height:1.6}.linha7 .reveal-text.is-shown span{transition-delay:calc(.15s + var(--i)*16ms)}
+@media(prefers-reduced-motion:reduce){.linha7 .reveal-text.is-shown span{transition-delay:0s}}
