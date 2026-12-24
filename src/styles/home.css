@@ -66,20 +66,26 @@
 .aura-home .nav-actions .icon-button{border-color:var(--glass-line)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.aura-home .site-nav,:root[data-theme=dark] .aura-home .site-nav{background:var(--card)}}
 
-/* Miniaturas dos serviços */
-.service-visual{--tr:#a9b8d3;--az:var(--brand);height:180px;overflow:hidden;background:#dfe8f8}
-:root[data-theme=dark] .service-visual{--tr:#46597b;--az:#3d74ff;background:#121d31}
-.service-visual svg{display:block;width:100%;height:100%;fill:none;stroke:var(--tr);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.service-visual svg *{transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
-.service-visual .az{fill:var(--az);stroke:none}.service-visual .pt{fill:var(--tr);stroke:none}
-.service-visual .li,.service-visual .vo{stroke:var(--az)}.service-visual .li{stroke-dasharray:1 1;stroke-dashoffset:1;opacity:0}
-.service-visual .vo{stroke-width:4;stroke-dasharray:18 82}
-.service-visual .sv-ponta{stroke:var(--az);stroke-width:4;transform-box:view-box;transform-origin:0 0;offset-path:path("M120 39h80a36 36 0 0 1 0 72h-80a36 36 0 0 1 0-72z");offset-distance:18%}
-.service-visual .sv-seta{fill:var(--text);stroke:none}
-.service-card:hover .sv-seta{transform:translate(-9px,-7px)}
-.service-card:hover rect.az{transform:scale(1.05)}
-.service-card:hover .li{animation:sv-liga .8s cubic-bezier(.4,0,.2,1) forwards}@keyframes sv-liga{from{stroke-dashoffset:1;opacity:1}to{stroke-dashoffset:0;opacity:1}}
-.service-card:hover .dg{animation:sv-digita .9s ease-in-out infinite}.service-card:hover .dg:nth-of-type(2){animation-delay:.12s}.service-card:hover .dg:nth-of-type(3){animation-delay:.24s}@keyframes sv-digita{30%{transform:translateY(-6px)}60%{transform:none}}
-.service-card:hover .vo{animation:sv-roda 2.4s linear infinite}@keyframes sv-roda{to{stroke-dashoffset:-100}}.service-card:hover .sv-ponta{animation:sv-ponta 2.4s linear infinite}@keyframes sv-ponta{to{offset-distance:118%}}
-.service-card:hover path.az{transform:scale(1.12)}
-@media(prefers-reduced-motion:reduce){.service-visual svg *{animation:none!important;transition:none!important}}
+/* Miniaturas dos serviços: o corte do 7 em movimento. Sem animação, cada cena fica na pose final. */
+.service-visual{--cz:#b3c2dd;--az:var(--brand);--fd:#dfe8f8;--sai:cubic-bezier(.7,0,.15,1);height:190px;overflow:hidden;background:var(--fd)}
+:root[data-theme=dark] .service-visual{--cz:#33435f;--az:#3d74ff;--fd:#101a2c}
+.service-visual svg{display:block;width:100%;height:100%;overflow:visible}
+.service-visual :is(rect,polygon){transform-box:fill-box;transform-origin:center}
+.service-visual .az{fill:var(--az)}.service-visual .cz{fill:var(--cz)}.service-visual .fd{fill:var(--fd)}
+.service-visual [class*=sv-]{animation:5.5s var(--sai) infinite}.service-visual:not(.vivo) [class*=sv-]{animation-play-state:paused}
+
+.service-visual .sv-abre{animation-name:sv-abre}@keyframes sv-abre{0%,8%,94%,100%{transform:scaleX(.1)}34%,68%{transform:none}}
+.service-visual .sv-botao{transform-origin:left;animation-name:sv-botao}@keyframes sv-botao{0%,32%,70%,100%{transform:scaleX(0)}46%,60%{transform:none}}
+
+.service-visual .sv-junta{animation-name:sv-junta;animation-duration:6s}.j0{--dx:-26px;--dy:-20px}.j1{--dx:-9px;--dy:24px}.j2{--dx:9px;--dy:-26px}.j3{--dx:26px;--dy:16px}
+@keyframes sv-junta{0%,10%,92%,100%{transform:translate(var(--dx),var(--dy))}38%,68%{transform:none}}
+
+.service-visual .sv-voz{animation:sv-voz 1.5s ease-in-out infinite alternate}.service-visual .v1{animation-delay:-.5s;animation-duration:1.2s}.service-visual .v2{animation-delay:-.9s;animation-duration:1.7s}.service-visual .v3{animation-delay:-.3s;animation-duration:1.1s}.service-visual .v4{animation-delay:-1.1s;animation-duration:1.4s}@keyframes sv-voz{from{transform:scaleY(.3)}}
+
+.service-visual .sv-chega{transform-origin:left;animation-name:sv-chega}@keyframes sv-chega{0%,6%,96%,100%{transform:scaleX(.16)}24%,80%{transform:none}}
+.service-visual .sv-responde{transform-origin:right;animation-name:sv-responde}@keyframes sv-responde{0%,32%,92%,100%{transform:scaleX(0)}50%,76%{transform:none}}
+
+.service-visual .sv-anda{animation:sv-anda 1.9s cubic-bezier(.6,0,.2,1) infinite}@keyframes sv-anda{0%,15%{transform:none}100%{transform:translateX(44px)}}
+
+.service-visual .sv-peca0{animation-name:sv-peca0}.service-visual .sv-peca1{animation-name:sv-peca1}@keyframes sv-peca0{0%,10%,92%,100%{transform:translateX(1500px)}36%,70%{transform:none}}@keyframes sv-peca1{0%,10%,92%,100%{transform:translate(-900px,1203px)}36%,70%{transform:none}}
+@media(prefers-reduced-motion:reduce){.service-visual [class*=sv-]{animation:none!important}}

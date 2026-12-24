@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {ArrowUpRight,ArrowDown,Menu,X,Globe,LayoutDashboard,Bot,MessageCircle,Workflow,Layers,PanelsTopLeft,CalendarDays,Users,Package,CheckCircle2,Code2,ShieldCheck,LineChart,ClipboardCheck,Lightbulb,Plus,Minus} from 'lucide-react';
+import {ArrowUpRight,ArrowDown,Menu,X,CheckCircle2,Code2,ShieldCheck,LineChart,ClipboardCheck,Lightbulb,Plus,Minus} from 'lucide-react';
 import {services,projects,categories,company} from '../data/catalog';
 import {Logo,Button,Field,Modal} from '../components/UI';
 import {ThemeToggle} from '../components/Theme';
@@ -11,7 +11,6 @@ import RevealText from '../components/RevealText';
 import {SEVEN,SEVEN_X,SEVEN_W,SEVEN_H} from '../utils/brandSeven';
 import wenderPhoto from '../assets/equipe/wender-filho.webp';
 import edvaldoPhoto from '../assets/equipe/edvaldo-neto.webp';
-const icons={Globe,LayoutDashboard,Bot,MessageCircle,Workflow,Layers,PanelsTopLeft,CalendarDays,Users,Package};
 const nav=[['Soluções','servicos'],['Projetos','projetos'],['Processo','processo'],['Sobre nós','sobre']];
 const process=[
  {title:'Descobrir',sub:'Entendemos sua necessidade',icon:Lightbulb},
@@ -37,7 +36,7 @@ export default function Home(){const [menu,setMenu]=useState(false),[filter,setF
  const copy=async()=>{try{await navigator.clipboard.writeText(message);setCopied(true)}catch{setCopied(false);alert('Selecione e copie o texto da solicitação.')}};
  return <div className="aura-home"><LogoParticles/><header className="site-header"><div className="site-nav"><Logo/><nav className={menu?'nav-links mobile-open':'nav-links'} aria-label="Menu principal">{nav.map(([name,id])=><a href={'#'+id} onClick={()=>setMenu(false)} key={id}>{name}</a>)}<a className="mobile-contact-link" href="#contato" onClick={()=>setMenu(false)}>Contato</a></nav><div className="nav-actions"><ThemeToggle/><Button href="#contato" className="nav-cta">Fale com a gente <ArrowUpRight size={16}/></Button><button className="icon-button mobile-toggle" aria-expanded={menu} aria-label={menu?'Fechar menu':'Abrir menu'} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></div></header>
  <main><section id="inicio" className="hero"><HeroSeven/><div className="container hero-copy"><h1>Seu próximo <span>salto digital</span> <em>começa aqui.</em></h1><p>Sites, sistemas e inteligência artificial sob medida.</p><div className="hero-actions"><Button href="#contato">Começar projeto <ArrowUpRight size={18}/></Button><Button variant="outline" href="#projetos">Ver projetos <ArrowDown size={17}/></Button></div></div></section>
- <section className="section services-section" id="servicos"><div className="container"><div className="section-head centered"><h2>O que <em>fazemos.</em></h2></div><div className="service-grid">{services.map((s,i)=>{const I=icons[s.icon];return <a className="service-card" href="#contato" onClick={()=>handleService(s.title)} key={s.title}><ServiceVisual index={i}/><div className="service-body"><span className="service-icon"><I size={21}/></span><h3>{s.title}</h3><p>{s.description}</p></div></a>})}</div></div></section>
+ <section className="section services-section" id="servicos"><div className="container"><div className="section-head centered"><h2>O que <em>fazemos.</em></h2></div><div className="service-grid">{services.map((s,i)=><a className="service-card" href="#contato" onClick={()=>handleService(s.title)} key={s.title}><ServiceVisual index={i}/><div className="service-body"><h3>{s.title}</h3><p>{s.description}</p></div></a>)}</div></div></section>
  <section className="section projects-section" id="projetos"><div className="container"><div className="section-head split"><div><h2>Experimente <em>na prática.</em></h2></div></div><div className="filters" aria-label="Filtrar projetos">{categories.map(([id,label])=><button className={filter===id?'active':''} key={id} onClick={()=>setFilter(id)} aria-pressed={filter===id}>{label}</button>)}</div><div className={'project-grid'+(filter==='todos'?' completa':'')}>{projects.filter(p=>filter==='todos'||p.category===filter).map(p=><article key={p.id} className="project-card"><a className="project-preview-link" href={'#/demo/'+p.id} aria-label={'Abrir '+p.name}><ProjectPreview p={p}/></a><div className="project-info"><div className="project-category">{p.label}</div><h3>{p.name}</h3><a href={'#/demo/'+p.id} className="project-link">Testar demo <ArrowUpRight size={17}/></a></div></article>)}</div><p className="portfolio-note"><ShieldCheck size={17}/> Projetos conceituais com dados fictícios.</p></div></section>
  <ProcessSection/>
  <BrothersSection/>

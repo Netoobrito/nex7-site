@@ -1,19 +1,28 @@
-import React from 'react';
+import React,{useEffect,useRef} from 'react';
+import {SEVEN,SEVEN_X,SEVEN_W,SEVEN_H} from '../utils/brandSeven';
 
-// Miniaturas dos serviços: traço fino e um único ponto em azul, a cor da NEX7.
-const saberes=[33,61,89,117];
+// Miniaturas dos serviços: todas nascem do corte inclinado do 7 da marca (skewX -36.8),
+// que se move de um jeito em cada serviço.
+const Corte=({children})=><g transform="translate(160 75) skewX(-36.8)">{children}</g>;
+const Barra=({x,y=0,w,h,c})=><rect className={c} x={x-w/2} y={y-h/2} width={w} height={h}/>;
+const fila=Array.from({length:23},(_,i)=>(i-11)*44);
 const cenas=[
- // Sites: uma página e o clique
- <><path d="M70 160V44a8 8 0 0 1 8-8h164a8 8 0 0 1 8 8v116M70 62h180"/><rect className="az" x="92" y="88" width="66" height="24" rx="3"/><path className="sv-seta" d="M146 104l9 27 6-11 12-5z"/></>,
- // Sistemas: vários módulos em um só lugar
- <><rect x="92" y="33" width="60" height="38" rx="5"/><rect className="az" x="162" y="33" width="66" height="84" rx="5"/><rect x="92" y="81" width="60" height="36" rx="5"/></>,
- // Agentes de IA: um assistente ligado a tudo o que a empresa sabe
- <>{saberes.map(y=><path key={y} d={'M112 75C160 75 160 '+y+' 208 '+y}/>)}{saberes.map(y=><path key={y} className="li" pathLength="1" d={'M112 75C160 75 160 '+y+' 208 '+y}/>)}{saberes.map(y=><circle key={y} className="pt" cx="212" cy={y} r="5"/>)}<circle className="az" cx="106" cy="75" r="15"/></>,
- // WhatsApp: alguém respondendo
- <><path d="M122 32h76a22 22 0 0 1 22 22v24a22 22 0 0 1-22 22h-52l-22 20v-20h-2a22 22 0 0 1-22-22V54a22 22 0 0 1 22-22z"/>{[140,160,180].map(x=><circle key={x} className="az dg" cx={x} cy="66" r="5"/>)}</>,
- // Automação: o ciclo que roda sozinho
- <><rect x="84" y="39" width="152" height="72" rx="36"/><rect className="vo" x="84" y="39" width="152" height="72" rx="36" pathLength="100"/><path className="sv-ponta" d="M-5-9L5 0L-5 9"/></>,
- // Integrações: duas ferramentas com uma parte em comum
- <><path className="az" d="M160 44.4a42 42 0 0 1 0 61.2a42 42 0 0 1 0-61.2z"/><circle cx="131.2" cy="75" r="42"/><circle cx="188.8" cy="75" r="42"/></>,
+ // Sites: um corte que se abre e vira página
+ <Corte><Barra c="az sv-abre" x={0} w={136} h={64}/><Barra c="fd sv-botao" x={-34} y={14} w={34} h={12}/></Corte>,
+ // Sistemas: partes soltas que se alinham em um bloco
+ <Corte>{[-45,-15,15,45].map((x,i)=><Barra key={x} c={(i===2?'az':'cz')+' sv-junta j'+i} x={x} w={26} h={64}/>)}</Corte>,
+ // Agentes de IA: a voz do assistente
+ <Corte>{[34,58,76,46,64].map((h,i)=><Barra key={i} c={(i===2?'az':'cz')+' sv-voz v'+i} x={(i-2)*28} w={14} h={h}/>)}</Corte>,
+ // WhatsApp: uma mensagem chega, a resposta sai
+ <Corte><Barra c="cz sv-chega" x={-26} y={-18} w={96} h={26}/><Barra c="az sv-responde" x={26} y={18} w={96} h={26}/></Corte>,
+ // Automação: a fila anda sozinha e sai pronta do outro lado
+ <><defs><clipPath id="sv-pronto"><rect x="0" y="-60" width="600" height="120"/></clipPath><clipPath id="sv-espera"><rect x="-600" y="-60" width="600" height="120"/></clipPath></defs><Corte>{['espera','pronto'].map(l=><g key={l} clipPath={'url(#sv-'+l+')'}><g className="sv-anda">{fila.map(x=><Barra key={x} c={l==='pronto'?'az':'cz'} x={x} w={22} h={48}/>)}</g></g>)}</Corte></>,
+ // Integrações: as duas peças se encaixam e formam o 7
+ <g transform={'translate(160 75) scale(.027) translate('+-(SEVEN_X+SEVEN_W/2)+' '+-SEVEN_H/2+')'}>{SEVEN.map((p,i)=><polygon key={i} className={'az sv-peca'+i} points={p.join(' ')}/>)}</g>,
 ];
-export default function ServiceVisual({index}){return <div aria-hidden="true" className="service-visual"><svg viewBox="0 0 320 150">{cenas[index]}</svg></div>}
+export default function ServiceVisual({index}){
+ const ref=useRef(null);
+ // só anima enquanto aparece na tela
+ useEffect(()=>{const o=new IntersectionObserver(([e])=>ref.current?.classList.toggle('vivo',e.isIntersecting));o.observe(ref.current);return()=>o.disconnect()},[]);
+ return <div ref={ref} aria-hidden="true" className="service-visual"><svg viewBox="0 0 320 150">{cenas[index]}</svg></div>;
+}
