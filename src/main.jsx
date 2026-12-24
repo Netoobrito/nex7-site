@@ -7,4 +7,6 @@ import './styles/project-previews.css';
 import './styles/home.css';
 import './styles/demo.css';
 import './styles/showcase.css';
+import '@fontsource-variable/archivo/wdth.css';
+import './styles/identity.css';
 createRoot(document.getElementById('root')).render(<ThemeProvider><App/></ThemeProvider>);

@@ -1,0 +1,64 @@
+/* Identidade NEX7: letra larga, azul sólido e o corte inclinado do "7".
+   --cut segue a ponta da barra do "7" na logo (799 x 743). */
+.aura-home{--brand:#0040fc;--wide:"Archivo Variable",Inter,system-ui,sans-serif;--cut:14px;--step:54px;--step-y:calc(var(--step)*.93)}
+:root[data-theme=dark] .aura-home{--brand:#3d74ff}
+
+/* Letra */
+.aura-home h1,.aura-home h2,.aura-home h3{font-family:var(--wide);font-stretch:125%}
+.aura-home .hero h1,.aura-home h2{font-weight:780;letter-spacing:-.035em;line-height:1.04}
+.aura-home h2{font-size:clamp(28px,3.7vw,50px)}
+.aura-home .contact-grid h2{font-size:clamp(27px,3.1vw,42px)}
+.aura-home h3{font-weight:680;letter-spacing:-.02em}
+.aura-home h1 em,.aura-home h2 em,:root[data-theme=dark] .aura-home h1 em,:root[data-theme=dark] .aura-home h2 em,.aura-home .contact-grid>div h2 em{background:none;color:var(--brand);-webkit-text-fill-color:currentColor}
+.aura-home .contact-grid>div h2 em{color:#5a8aff}
+
+/* Corte */
+.aura-home .btn,.aura-home .filters button,.aura-home .service-icon,.aura-home .process-big-icon{border-radius:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%,0 calc(var(--cut)*.93))}
+.aura-home .btn:focus-visible,.aura-home .filters button:focus-visible,.aura-home .service-card:focus-visible,.aura-home .project-card a:focus-visible{outline-offset:-4px;outline-color:#fff}
+.aura-home .btn-primary,.aura-home .hero-actions .btn-primary{background:#0040fc;box-shadow:none}
+.aura-home .hero-actions .btn{border-radius:0;padding:17px 26px}
+.aura-home .btn-outline{border-color:transparent;background:color-mix(in srgb,var(--text) 10%,transparent)}
+.aura-home .btn-outline:hover{border-color:transparent;background:color-mix(in srgb,var(--text) 17%,transparent)}
+.aura-home .nav-cta{--cut:10px;padding:11px 17px}
+.aura-home .filters button,.aura-home .filters button:hover,.aura-home .filters button.active{--cut:8px;border-color:transparent;padding:9px 16px}
+.aura-home .filters button.active{background:#0040fc;color:#fff}
+.aura-home .service-icon,.aura-home .process-big-icon{--cut:9px}
+.aura-home .service-card,.aura-home .project-card,.aura-home .process-steps li,.about-art,.aura-home .contact-form{--cut:34px;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
+.aura-home .about-art{--cut:72px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%,0 calc(var(--cut)*.93))}
+.aura-home .service-card:hover,.aura-home .project-card:hover{background:color-mix(in srgb,var(--brand) 13%,var(--card))}
+.aura-home .service-visual{border-bottom:0}
+.aura-home .service-visual,.aura-home .project-preview{--cut:34px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
+:root:not([data-theme=dark]) .aura-home .service-card,:root:not([data-theme=dark]) .aura-home .process-steps li{background:#eaf0fc}
+.aura-home .faq-item{border-radius:0}
+
+/* Passagem entre seções: a borda sobe no mesmo ângulo da logo */
+.aura-home .projects-section,.aura-home .about-section,.aura-home .contact-section{border:0;margin-top:calc(var(--step-y)*-1);clip-path:polygon(0 var(--step-y),58% var(--step-y),calc(58% + var(--step)) 0,100% 0,100% 100%,0 100%)}
+.aura-home .projects-section,.aura-home .about-section{padding-top:calc(94px + var(--step-y));background:color-mix(in srgb,var(--soft) 78%,transparent)}
+.aura-home .contact-section{padding-top:calc(84px + var(--step-y))}
+.aura-home .services-section,.aura-home .process-section,.aura-home .faq-section{padding-bottom:calc(94px + var(--step-y))}
+
+/* Abertura */
+.aura-home .hero{display:grid;align-items:center;text-align:left;min-height:min(100svh,920px);padding:130px 0 70px;overflow:visible}
+.aura-home .hero h1{font-size:clamp(40px,4.9vw,74px);max-width:none;margin:0 0 24px}
+.aura-home .hero h1 em,.aura-home .hero h1 span{display:block}
+.aura-home .hero-copy>p{margin:0;max-width:430px}
+.aura-home .hero-actions{justify-content:flex-start}
+.hero-seven{position:absolute;z-index:-1;inset:0 0 0 42%;pointer-events:none}
+.hero-seven canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.hero-seven.is-ready canvas{opacity:1}
+.hero-seven svg{position:absolute;inset:0;margin:auto;width:80%;height:100%;fill:var(--brand);opacity:.16;transition:opacity .9s}
+.hero-seven.is-ready svg{opacity:0}
+.hero-seven.is-flat svg{opacity:1}
+
+@media(max-width:760px){
+ .aura-home{--step:34px}
+ .aura-home .hero{align-items:start;min-height:0;padding:0 0 64px}
+ .hero-seven{position:relative;inset:auto;height:min(78vw,400px);margin-top:76px}
+ .aura-home .hero h1{font-size:clamp(34px,9.6vw,60px);margin-bottom:16px}
+ .aura-home .projects-section,.aura-home .about-section{padding-top:calc(62px + var(--step-y))}
+ .aura-home .contact-section{padding-top:calc(60px + var(--step-y))!important}
+ .aura-home .services-section,.aura-home .process-section,.aura-home .faq-section{padding-bottom:calc(62px + var(--step-y))}
+ .aura-home .service-card,.aura-home .project-card,.aura-home .process-steps li,.aura-home .contact-form{--cut:24px}
+}
+@media(max-width:500px){.aura-home .hero-actions{margin-inline:0;max-width:none;justify-content:stretch}}
+:root:not([data-theme=dark]) .aura-home .service-icon,:root:not([data-theme=dark]) .aura-home .process-big-icon{background:#fff}
