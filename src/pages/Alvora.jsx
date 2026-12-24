@@ -1,72 +1,40 @@
-import React,{useEffect,useRef,useState} from 'react';
-import {ArrowRight,Plus} from 'lucide-react';
+import React,{useState} from 'react';
 import DemoBar from '../components/DemoBar';
 import '../styles/marcas/alvora.css';
 
-const fases=[
- {hora:'5h',nome:'Diagnóstico',texto:'Ainda está escuro. Olhamos números, processos e pessoas para entender onde a empresa está.'},
- {hora:'6h',nome:'Plano de ação',texto:'A primeira luz. Definimos poucas prioridades, com responsáveis, prazos e indicadores.'},
- {hora:'7h',nome:'Evolução',texto:'O dia começou. Acompanhamos cada etapa e ajustamos o caminho junto com a sua equipe.'},
-];
 const servicos=[
- ['Estratégia empresarial','Transformamos objetivos em planos de ação, com prioridades, indicadores e acompanhamento.',['Planejamento anual','Indicadores','Reuniões de acompanhamento']],
- ['Gestão comercial','Estruturamos o processo de vendas, organizamos o funil e melhoramos a gestão das oportunidades.',['Funil de vendas','Metas da equipe','Propostas']],
- ['Eficiência operacional','Mapeamos processos para simplificar o que é complicado e reduzir o retrabalho.',['Mapa de processos','Padronização','Automação']],
+ ['Estratégia empresarial','Transforme objetivos em planos de ação, com prioridades, indicadores e acompanhamento.'],
+ ['Gestão comercial','Estruture processos comerciais, organize seu funil e melhore a gestão das oportunidades.'],
+ ['Eficiência operacional','Mapeie processos e identifique oportunidades de simplificação e redução de retrabalho.'],
 ];
 const duvidas=[
  ['Para quais empresas a Alvora trabalha?','Pequenas e médias empresas de diferentes segmentos.'],
- ['Como funciona o primeiro contato?','Você conta o que precisa e marcamos uma conversa para entender o cenário antes de qualquer proposta.'],
- ['A consultoria é presencial?','Pode ser presencial ou remota, conforme o serviço e a sua disponibilidade.'],
- ['Qual é o investimento?','O escopo e o valor são definidos depois da conversa. Este site é um exemplo e nada é contratado aqui.'],
+ ['Como funciona o primeiro contato?','Você apresenta sua necessidade e marcamos uma conversa para entender o cenário antes de elaborar a proposta.'],
+ ['A consultoria é presencial?','Pode ser presencial ou remota, conforme o serviço e a disponibilidade da empresa.'],
+ ['Qual é o investimento?','O escopo e o valor são definidos após a conversa. Nenhum serviço é contratado nesta demonstração.'],
 ];
 const ir=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
 
 export default function Alvora(){
- const [t,setT]=useState(0),[aberto,setAberto]=useState(0),[enviado,setEnviado]=useState(false);
- const mexeu=useRef(false);
- useEffect(()=>{ // o sol nasce sozinho até o meio, a não ser que a pessoa mexa antes
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setT(50);return}
-  let id;const t0=performance.now();
-  const passo=agora=>{if(mexeu.current)return;const k=Math.min((agora-t0-300)/2600,1);if(k>0)setT(50*(1-(1-k)**3));if(k<1)id=requestAnimationFrame(passo)};
-  id=requestAnimationFrame(passo);return()=>cancelAnimationFrame(id);
- },[]);
- const mover=v=>{mexeu.current=true;setT(v)};
- const fase=t<34?0:t<75?1:2,x=t/100;
+ const [enviado,setEnviado]=useState(false);
  return <div className="marca alvora"><DemoBar/>
   <main>
-   <section className="ceu" style={{'--aurora':Math.min(x*2,1),'--dia':Math.max(0,x*2-1),'--sol':x}}>
-    <div className="ceu-aurora"/><div className="ceu-dia"/><div className="ceu-sol"/>
-    <svg className="ceu-serra" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-     <path className="s1" d="M0 190C130 150 210 90 330 120s170 90 300 60 200-130 340-110 190 110 290 100 130-40 180-60V420H0Z"/>
-     <path className="s2" d="M0 260c140-30 220-90 360-70s200 90 350 80 230-110 390-90 220 80 340 60V420H0Z"/>
-     <path className="s3" d="M0 330c200-70 340-30 520-10s330 40 500-10 280-50 420-20V420H0Z"/>
-    </svg>
-    <header><strong>alvora</strong><nav>{[['Serviços','servicos'],['Dúvidas','duvidas']].map(([n,id])=><button key={id} onClick={()=>ir(id)}>{n}</button>)}<button className="al-falar" onClick={()=>ir('conversa')}>Agendar conversa</button></nav></header>
-    <div className="ceu-texto"><h1>Clareza para a sua empresa crescer.</h1><p>Consultoria para organizar processos, decidir com confiança e crescer com um plano.</p></div>
-    <div className="ceu-hora">
-     <p aria-live="polite"><b>{fases[fase].nome}</b>{fases[fase].texto}</p>
-     <input type="range" min="0" max="100" step="1" value={t} onChange={e=>mover(+e.target.value)} aria-label="Arraste para ver o dia nascer" aria-valuetext={fases[fase].nome}/>
-     <div className="ceu-marcos">{fases.map((f,i)=><button key={f.hora} className={fase===i?'ativo':''} onClick={()=>mover(i*50)}>{f.hora}<span>{f.nome}</span></button>)}</div>
-    </div>
+   <header><strong>alvora</strong><nav>{[['Serviços','al-servicos'],['Sobre','al-sobre'],['Dúvidas','al-duvidas']].map(([n,id])=><button key={id} className="lk" onClick={()=>ir(id)}>{n}</button>)}</nav></header>
+   <section className="al-topo">
+    <h1>Cresça com clareza e estratégia.</h1>
+    <div><p>Ajudamos empresas a organizar processos, decidir com confiança e construir um crescimento sustentável.</p><button className="bt" onClick={()=>ir('al-contato')}>Agendar conversa</button></div>
    </section>
-
-   <section className="al-servicos" id="servicos"><h2>O que fazemos</h2>
-    <ul>{servicos.map(([nome,texto,itens],i)=><li key={nome} className={aberto===i?'aberto':''}>
-     <button aria-expanded={aberto===i} onClick={()=>setAberto(aberto===i?-1:i)}><span>{nome}</span><Plus size={30} strokeWidth={1.4}/></button>
-     <div><div><p>{texto}</p><ul>{itens.map(x=><li key={x}>{x}</li>)}</ul></div></div>
-    </li>)}</ul>
-   </section>
-
-   <section className="al-duvidas" id="duvidas"><h2>Antes de conversar</h2><dl>{duvidas.map(([p,r])=><div key={p}><dt>{p}</dt><dd>{r}</dd></div>)}</dl></section>
-
-   <section className="al-conversa" id="conversa">
-    {enviado?<div className="al-ok" role="status"><h2>Combinado. Até logo!</h2><p>Esta é uma demonstração: nenhuma mensagem foi enviada.</p><button onClick={()=>setEnviado(false)}>Escrever outra</button></div>:
+   <figure className="al-curva"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 188C230 186 300 160 480 128S780 60 1000 8"/></svg><figcaption><span>Diagnóstico</span><span>Plano de ação</span><span>Evolução</span></figcaption></figure>
+   <section className="al-servicos" id="al-servicos">{servicos.map(([n,t])=><article key={n}><h2>{n}</h2><p>{t}</p></article>)}</section>
+   <section className="al-sobre" id="al-sobre"><h2>Próximos de quem faz o negócio acontecer.</h2><p>Começamos por um diagnóstico da realidade da empresa, montamos um plano personalizado e acompanhamos cada etapa.</p></section>
+   <section className="al-dupla" id="al-duvidas"><h2>Dúvidas</h2><div>{duvidas.map(([p,r])=><details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div></section>
+   <section className="al-dupla" id="al-contato"><h2>Vamos conversar</h2>
     <form onSubmit={e=>{e.preventDefault();setEnviado(true)}}>
-     <p>Olá, eu sou <input name="nome" aria-label="Seu nome" placeholder="seu nome" required maxLength={80}/>. Quero conversar sobre <select name="tema" aria-label="Assunto">{servicos.map(([s])=><option key={s}>{s.toLowerCase()}</option>)}</select> e meu e-mail é <input name="email" type="email" aria-label="Seu e-mail" placeholder="voce@empresa.com" required maxLength={120}/>.</p>
-     <button>Agendar conversa <ArrowRight size={20}/></button>
-    </form>}
-    <footer><strong>alvora</strong><span>Marca fictícia. Site criado pela NEX7.</span></footer>
-   </section>
+     <label>Nome<input name="nome" required maxLength={100}/></label><label>E-mail<input name="email" type="email" required/></label>
+     <label>Interesse<select name="interesse">{servicos.map(([n])=><option key={n}>{n}</option>)}</select></label><label>Como podemos ajudar?<textarea name="mensagem" rows={2} required maxLength={500}/></label>
+     <button className="bt">Enviar</button><p role="status">{enviado&&'Solicitação simulada. Nenhuma mensagem foi enviada.'}</p>
+    </form></section>
+   <footer>Marca fictícia. Site criado pela NEX7.</footer>
   </main>
  </div>;
 }

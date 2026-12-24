@@ -1,14 +1,25 @@
-/* O que todas as demonstrações dividem: só a barra de voltar. O resto é de cada marca. */
-.marca{min-height:100vh;background:var(--bg);color:var(--text);overflow-x:clip;font-size:16px}
+/* Base das demonstrações: fundo neutro, linhas finas e uma única cor (--ac) por projeto */
+.marca{--bg:#fff;--soft:#f5f6f8;--text:#15181d;--muted:#626975;--line:#e4e6ea;--on:#fff;--larg:1120px;--lado:max(24px,calc(50vw - var(--larg)/2));min-height:100vh;background:var(--bg);color:var(--text);font-size:16px;line-height:1.5;overflow-x:clip}
+:root[data-theme=dark] .marca{--bg:#0d0f13;--soft:#161a20;--text:#eef0f4;--muted:#9ba2ae;--line:#262b33;--on:#0d0f13}
 .marca *{min-width:0}
-.marca h1,.marca h2,.marca h3{letter-spacing:normal}
-.marca ul,.marca ol{list-style:none;margin:0;padding:0}
-.marca button{color:inherit}
-.marca :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--foco,currentColor);outline-offset:3px}
-.demo-bar{position:relative;z-index:40;height:46px;padding:0 max(20px,calc(50vw - 620px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--barra,#000);color:var(--barra-texto,#fff);font-size:14px;font-weight:600}
-.demo-bar a,.demo-bar button{display:flex;align-items:center;gap:8px;height:44px;padding:0;color:inherit}
-.demo-bar a:hover,.demo-bar button:hover{text-decoration:underline}
-.demo-bar span{opacity:.8;font-weight:450}
+.marca :is(h1,h2,h3){letter-spacing:-.03em;font-weight:500}
+.marca ul{list-style:none;margin:0;padding:0}
+.marca button{color:inherit;padding:0;text-align:left}
+.marca :is(input,select,textarea){width:100%;min-height:44px;padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--text);font-size:16px;transition:border-color .2s}
+.marca :is(input,select,textarea):focus{border-color:var(--ac)}
+.marca option{background:var(--bg);color:var(--text)}
+.marca label{display:block;color:var(--muted);font-size:14px}
+.marca :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+.marca .bt{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:8px;background:var(--ac);color:var(--on);font-weight:600;font-size:15px;white-space:nowrap;transition:opacity .2s}
+.marca .bt:hover:not(:disabled){opacity:.86}
+.marca .lk{min-height:44px;color:var(--muted);font-size:15px;transition:color .2s}.marca .lk:hover,.marca .lk[aria-pressed=true]{color:var(--text)}.marca .lk[aria-pressed=true]{text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:7px}
+.marca .cor{color:var(--ac)}
+.marca .vazio{padding:28px 0}
+.marca main{padding:clamp(28px,5vw,64px) var(--lado) 90px}
+.demo-bar{height:60px;padding:0 var(--lado);display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--muted);font-size:14px;border-bottom:1px solid var(--line)}
+.demo-bar>a,.demo-bar>div>button:first-child:not(.theme-toggle){display:flex;align-items:center;gap:8px;min-height:44px}
+.demo-bar a:hover,.demo-bar button:hover{color:var(--text)}
 .demo-bar>div{display:flex;align-items:center;gap:20px}
-@media(max-width:560px){.demo-bar{font-size:13px}.demo-bar span{display:none}}
-@media(prefers-reduced-motion:reduce){.marca *,.marca *:before,.marca *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.marca .demo-bar .theme-toggle{border:0;background:none;display:grid;place-items:center;width:44px;color:inherit}
+@media(max-width:560px){.demo-bar span{display:none}}
+@media(prefers-reduced-motion:reduce){.marca *,.marca *:before,.marca *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

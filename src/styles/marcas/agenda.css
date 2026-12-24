@@ -1,49 +1,21 @@
-/* Next Agenda: agenda de estúdio de beleza, redonda e doce */
-.agenda{--bg:#ffc4da;--text:#5a0a2c;--muted:#8a3358;--cereja:#c80f4e;--barra:#5a0a2c;--foco:#5a0a2c;font-family:Baloo,'Trebuchet MS',sans-serif;font-weight:500;line-height:1.3;color-scheme:light}
-.agenda main{max-width:1280px;margin:auto;padding:26px 24px 60px}
-.agenda header{display:flex;justify-content:space-between;align-items:start;gap:20px}
-.ag-logo{order:2;font-weight:800;font-size:32px;line-height:1;display:flex;align-items:end;gap:4px;color:var(--cereja)}.ag-logo i{width:11px;height:11px;border-radius:50%;background:#ff8a3d;margin-bottom:5px}
-.agenda h1{font-weight:800;font-size:clamp(58px,8vw,108px);line-height:.86;color:var(--cereja)}
-.agenda h1:first-letter{text-transform:uppercase}
-.agenda h1 small{display:block;font-size:22px;font-weight:600;line-height:1.2;color:var(--text);margin-top:12px}
-.ag-dias{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:26px 0}
-.ag-dias button{padding:12px 4px 10px;border-radius:36px;background:#ffe3ee;font-weight:600;line-height:1.1;transition:transform .35s cubic-bezier(.3,1.8,.5,1),background .2s}
-.ag-dias button:hover{transform:translateY(-5px)}
-.ag-dias span,.ag-dias b{display:block}.ag-dias b{font-size:36px;font-weight:800;line-height:1}
-.ag-dias em{display:flex;justify-content:center;gap:4px;height:8px;margin-top:4px}.ag-dias i{width:7px;height:7px;border-radius:50%;background:var(--cereja)}
-.ag-dias [aria-pressed=true]{background:var(--cereja);color:#fff;transform:scale(1.04)}.ag-dias [aria-pressed=true] i{background:#ffc4da}
-.ag-corpo{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
-.ag-quadro{display:grid;grid-template-columns:46px repeat(3,1fr);gap:7px;padding:18px;border-radius:38px;background:#fff}
-.ag-quadro h2{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;padding-bottom:6px}
-.ag-quadro h2 i{display:grid;place-items:center;width:40px;height:40px;border-radius:50% 50% 50% 12px;background:var(--c);font-style:normal;font-size:20px;line-height:1}
-.agenda .p0{--c:#ff9cc0}.agenda .p1{--c:#ffb866}.agenda .p2{--c:#c9b2ff}
-.ag-quadro time{align-self:center;font-weight:700;color:var(--muted);font-size:17px}
-.ag-item,.ag-vaga{min-height:58px;border-radius:22px;padding:6px 16px;text-align:left;line-height:1.15;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
-.ag-item{background:var(--c);animation:ag-pula .4s cubic-bezier(.3,1.7,.5,1)}@keyframes ag-pula{from{transform:scale(.6)}}
-.ag-item b,.ag-item span{display:block;overflow:hidden;text-overflow:ellipsis}.ag-item b{font-size:19px;font-weight:700}.ag-item span{font-size:15px}
-.ag-item:hover{transform:scale(1.03)}.ag-item.pendente{background:repeating-linear-gradient(-45deg,var(--c) 0 9px,color-mix(in srgb,var(--c) 62%,#fff) 9px 18px)}
-.ag-item.sel,.ag-vaga.sel{outline:4px solid var(--text);outline-offset:0}
-.ag-vaga{background:#fff2f7;text-align:center;color:#d98aab!important}.ag-vaga svg{display:block;margin:auto}.ag-vaga:hover,.ag-vaga.sel{background:var(--cereja);color:#fff!important}
-.agenda aside{position:sticky;top:18px;padding:26px 24px 20px;border-radius:38px;background:var(--cereja);color:#fff;scroll-margin-top:14px}
-.agenda aside h2{font-size:34px;font-weight:800;line-height:1;padding-right:34px;overflow-wrap:anywhere}
-.agenda aside>*{position:relative}
-.ag-x{position:absolute;right:-8px;top:-8px;width:44px;height:44px;display:grid;place-items:center}
-.agenda form{display:grid;gap:18px}.agenda form label{font-weight:600}
-.agenda form input:not([type=radio]){margin-top:6px;border:0;border-radius:20px;padding:14px 18px;background:#fff;color:var(--text);font-size:18px}
-.agenda fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.agenda legend{font-weight:600;margin-bottom:7px}
-.agenda fieldset label{position:relative}.agenda fieldset input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.agenda fieldset span{display:block;padding:9px 17px;border-radius:99px;background:#a50a3e}
-.agenda fieldset input:checked+span{background:#ffc4da;color:var(--text)}.agenda fieldset input:focus-visible+span{outline:3px solid #fff}
-.ag-ok{width:100%;padding:16px;border-radius:99px;background:#ffd166;color:var(--text)!important;font-weight:700;font-size:20px;line-height:1.1}.ag-ok:hover{background:#ffdf92}
-.agenda .ag-grande{color:#fff;font-size:20px;margin:12px 0 22px}.agenda .ag-certo{display:flex;gap:8px;align-items:center;color:#fff;font-weight:600}
-.ag-liberar{width:100%;padding:14px;margin-top:8px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.ag-busca{display:flex;align-items:center;gap:8px;margin:16px 0 10px;padding:0 16px;border-radius:99px;background:#a50a3e}.agenda .ag-busca input{border:0;padding:13px 0;background:none;color:#fff;font-size:17px}.ag-busca ::placeholder{color:#ffd3e2;opacity:1}
-.agenda aside li{display:flex;align-items:center;gap:8px}.agenda aside li>button:first-child{flex:1;text-align:left;padding:10px 0}.agenda aside li b{display:block;font-size:20px;font-weight:700;line-height:1.1}
-.ag-conf{width:46px;height:46px;border-radius:50%;background:#ffd166;color:var(--text)!important;display:grid;place-items:center}
-.agenda .ag-aviso{color:#fff;font-weight:600;min-height:21px;margin-top:10px}
-@media(max-width:900px){.ag-corpo{grid-template-columns:1fr}.agenda aside{position:static}}
-@media(max-width:600px){
- .agenda main{padding:18px 12px 40px}.ag-logo{font-size:25px}.agenda h1 small{font-size:18px}
- .ag-dias{gap:5px;margin:20px 0}.ag-dias button{padding:10px 0 8px;border-radius:22px;font-size:14px}.ag-dias b{font-size:25px}.ag-dias i{width:4px;height:4px}.ag-dias em{gap:2px}
- .ag-quadro{grid-template-columns:30px repeat(3,1fr);gap:5px;padding:12px 10px;border-radius:28px}.ag-quadro time{font-size:14px}.ag-quadro h2{font-size:18px;gap:6px}.ag-quadro h2 i{width:30px;height:30px;font-size:16px}
- .ag-item{padding:6px 9px;border-radius:17px}.ag-item b{font-size:16px}.ag-item span{font-size:13px}.ag-vaga{border-radius:17px}
-}
+/* Next Agenda: a data em destaque e o dia como uma lista de horas */
+.agenda{--ac:#0b7d6d;font-family:Outfit,system-ui,sans-serif;font-weight:350}
+:root[data-theme=dark] .agenda{--ac:#5fd0bb}
+.ag-tela{display:grid;grid-template-columns:300px 1fr;gap:clamp(40px,8vw,120px);align-items:start}
+.agenda aside{position:sticky;top:32px}.agenda aside strong{font-weight:500;font-size:17px}
+.agenda h1{margin:26px 0 34px;font-size:23px;font-weight:350;line-height:1.3;letter-spacing:-.01em}.agenda h1 b{display:block;margin-left:-.05em;font-size:190px;font-weight:200;line-height:.86;letter-spacing:-.07em;padding-bottom:16px;color:var(--ac)}
+.ag-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:0 -8px}.agenda .ag-semana button{position:relative;height:62px;border-radius:10px;text-align:center;line-height:1.5}.ag-semana span{display:block;font-size:13px;color:var(--muted);text-transform:uppercase}
+.ag-semana button:hover{background:var(--soft)}.ag-semana .tem:after{content:"";position:absolute;left:calc(50% - 2px);bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--ac)}.agenda .ag-semana [aria-pressed=true]{background:var(--ac);color:var(--on)}.ag-semana [aria-pressed=true] span{color:inherit}.ag-semana [aria-pressed=true]:after{background:var(--on)!important}
+.agenda aside p{margin-top:20px}
+.ag-horas{list-style:none;margin:0;padding:0}.ag-horas li{display:grid;grid-template-columns:64px 1fr;min-height:66px;border-top:1px solid var(--line)}.ag-horas li:last-child{border-bottom:1px solid var(--line)}
+.ag-horas time{padding-top:21px;color:var(--muted);font-size:15px}.ag-horas li>div{display:flex;flex-direction:column;justify-content:center;padding:6px 0}
+.ag-item{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:7px 0 7px 16px;box-shadow:inset 2px 0 var(--ac)}.ag-item.pend{box-shadow:none;background:linear-gradient(var(--ac) 50%,transparent 0) 0 0/2px 8px repeat-y}.ag-item b,.ag-item small{display:block}.ag-item b{font-weight:500;font-size:18px;line-height:1.3}.ag-item small{font-size:15px;color:var(--muted)}
+.ag-acoes{display:flex;gap:18px;flex:none}.agenda .ag-acoes .cor{color:var(--ac);font-weight:500}
+.agenda .ag-livre{width:100%;min-height:44px;color:var(--muted);transition:color .2s}.agenda .ag-livre:hover{color:var(--ac)}.agenda .ag-item+.ag-livre{opacity:0}.agenda li:hover .ag-item+.ag-livre,.agenda .ag-item+.ag-livre:focus-visible{opacity:1}.ag-item+.ag-livre{min-height:30px;font-size:14px;padding-left:16px}
+@media(hover:none){.agenda .ag-item+.ag-livre{opacity:1}}
+.ag-horas form{display:grid;grid-template-columns:1.3fr 1.3fr 1fr auto auto;gap:14px;align-items:center;padding:8px 0}
+.ag-todos{padding-top:90px}.ag-todos>div{display:grid;grid-template-columns:1fr 200px 150px;gap:24px;align-items:center;padding-bottom:14px}.ag-todos h2{font-size:24px;font-weight:400}
+.ag-todos li{display:grid;grid-template-columns:130px 1.2fr 1.4fr 110px;gap:18px;padding:15px 0;border-top:1px solid var(--line);color:var(--muted)}.ag-todos b{font-weight:500;color:var(--text)}.ag-todos .off{opacity:.55;text-decoration:line-through}
+@media(max-width:1000px){.ag-horas form{grid-template-columns:1fr 1fr}.ag-horas form input{grid-column:1/-1}}
+@media(max-width:800px){.ag-tela{grid-template-columns:1fr;gap:34px}.agenda aside{position:static}.agenda h1{margin:12px 0 22px;display:flow-root}.agenda h1 b{float:left;font-size:104px;padding:0 18px 0 0}.agenda h1{padding-top:12px}.ag-horas li{grid-template-columns:54px 1fr}.ag-todos>div{grid-template-columns:1fr 130px}.ag-todos h2{grid-column:1/-1}.ag-todos li{grid-template-columns:1fr auto;gap:0 14px}.ag-todos li b{order:-2}.ag-todos li span:last-child{order:-1}}
+@media(max-width:480px){.ag-acoes{flex-direction:column;gap:0;text-align:right}.agenda .ag-acoes .lk{min-height:36px;text-align:right}}

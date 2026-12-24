@@ -1,41 +1,26 @@
 import React,{useState} from 'react';
-import {ChevronLeft,ChevronRight,Plus,Search,Trash2,X} from 'lucide-react';
 import DemoBar from '../components/DemoBar';
 import {useStorage} from '../utils/useStorage';
-import {uid,stages,crmTotals,normalize} from '../utils/domain';
+import {uid,money,stages,crmTotals,normalize} from '../utils/domain';
 import '../styles/marcas/crm.css';
 
-const exemplo=[['Café Serrano','Lívia',2500,0],['Clínica Vértice','Otto',6400,0],['Empório Dália','Lívia',4500,1],['Hotel Miramar','Otto',12800,1],['Grupo Beta','Lívia',7800,2],['Oficina Norte','Otto',1600,2],['Livraria Horizonte','Lívia',3200,3]]
- .map(([name,contact,value,s],i)=>({id:'n'+i,name,contact,value,stage:stages[s]}));
-const reais=n=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:0});
-const curto=n=>n>=1000?(n/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+'k':String(n);
-const titulo={'Novo lead':'Na mão'};
+const seed=[{id:'c1',name:'Empresa Alfa',contact:'Equipe comercial',value:4500,stage:'Proposta'},{id:'c2',name:'Grupo Beta',contact:'Equipe comercial',value:7800,stage:'Negociação'},{id:'c3',name:'Comércio Delta',contact:'Equipe A',value:2500,stage:'Novo lead'},{id:'c4',name:'Organização Horizonte',contact:'Equipe B',value:3200,stage:'Ganho'},{id:'c5',name:'Serviços Aurora',contact:'Equipe A',value:1600,stage:'Negociação'}];
+const inteiro=n=>money(n).replace(/,00$/,'');
 
 export default function CRM(){
- const [cartas,setCartas,limpar]=useStorage('crm-mesa',exemplo);
- const [busca,setBusca]=useState(''),[nova,setNova]=useState(false),[leva,setLeva]=useState(null),[alvo,setAlvo]=useState(null),[aviso,setAviso]=useState('');
- const total=crmTotals(cartas),q=normalize(busca);
- const jogar=(id,etapa)=>{const c=cartas.find(x=>x.id===id);if(!c||c.stage===etapa)return;
-  setCartas(l=>[...l.filter(x=>x.id!==id),{...c,stage:etapa}]);setAviso(etapa==='Ganho'?c.name+' fechou negócio: R$ '+reais(c.value)+'!':c.name+' foi para '+(titulo[etapa]||etapa)+'.')};
+ const [leads,setLeads,limpar]=useStorage('crm-v1',seed);
+ const [busca,setBusca]=useState(''),[filtro,setFiltro]=useState(null),[nova,setNova]=useState(false),[aviso,setAviso]=useState('');
+ const total=crmTotals(leads),vis=leads.filter(l=>normalize(l.name+' '+l.contact).includes(normalize(busca))&&(!filtro||l.stage===filtro));
  function criar(e){e.preventDefault();const f=new FormData(e.currentTarget),name=String(f.get('nome')).trim();if(!name)return;
-  setCartas(l=>[...l,{id:uid(),name,contact:String(f.get('resp')).trim()||'Sem dono',value:Number(f.get('valor')),stage:stages[0]}]);setNova(false);setAviso(name+' entrou no jogo.')}
- return <div className="marca crm"><DemoBar onReset={()=>{if(confirm('Reiniciar a mesa de exemplo?')){limpar();setAviso('');setBusca('');setNova(false)}}}/>
+  setLeads(l=>[{id:uid(),name,contact:String(f.get('resp')).trim()||'Não informado',value:Number(f.get('valor')),stage:f.get('etapa')},...l]);setNova(false);setFiltro(null);setAviso(name+' foi adicionada.')}
+ return <div className="marca crm"><DemoBar onReset={()=>{if(confirm('Reiniciar oportunidades fictícias?')){limpar();setFiltro(null);setBusca('');setAviso('')}}}/>
   <main>
-   <header>
-    <div><h1>Next CRM</h1><p>Arraste a carta para outra casa ou use as setas.</p></div>
-    <dl><div><dt>Na mesa</dt><dd>R$ {reais(total.open)}</dd></div><div className="ouro"><dt>Ganho</dt><dd key={total.won}>R$ {reais(total.won)}</dd></div></dl>
-   </header>
-   <div className="crm-barra"><label><Search size={18}/><input value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Procurar empresa ou vendedor" aria-label="Procurar empresa ou vendedor"/></label><p role="status">{aviso}</p><button onClick={()=>setNova(v=>!v)} aria-expanded={nova}>{nova?<X size={19}/>:<Plus size={19}/>}{nova?'Fechar':'Nova carta'}</button></div>
-   {nova&&<form onSubmit={criar}><label>Empresa<input name="nome" required maxLength={40} autoFocus/></label><label>Vendedor<input name="resp" maxLength={30}/></label><label>Valor em reais<input name="valor" type="number" min="0" max="9999999" required/></label><button>Pôr na mesa</button></form>}
-   <div className="crm-mesa">{stages.map((etapa,i)=>{const pilha=cartas.filter(c=>c.stage===etapa);return <section key={etapa} className={'casa c'+i+(alvo===etapa?' alvo':'')} aria-label={titulo[etapa]||etapa}
-     onDragOver={e=>{e.preventDefault();if(alvo!==etapa)setAlvo(etapa)}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget))setAlvo(null)}} onDrop={e=>{e.preventDefault();jogar(leva||e.dataTransfer.getData('text/plain'),etapa);setAlvo(null);setLeva(null)}}>
-     <h2>{titulo[etapa]||etapa}<span>{pilha.length}</span></h2>
-     <ul>{pilha.map(c=>{const some=q&&!normalize(c.name+' '+c.contact).includes(q);return <li key={c.id} draggable onDragStart={e=>{e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move';setLeva(c.id)}} onDragEnd={()=>{setLeva(null);setAlvo(null)}} className={'carta'+(leva===c.id?' leva':'')+(some?' some':'')}>
-      <b aria-hidden="true">{curto(c.value)}</b><h3>{c.name}</h3><p>{c.contact}<br/>R$ {reais(c.value)}</p>
-      <div><button aria-label={'Voltar '+c.name} disabled={!i} onClick={()=>jogar(c.id,stages[i-1])}><ChevronLeft size={20}/></button><button aria-label={'Tirar '+c.name+' da mesa'} onClick={()=>{if(confirm('Tirar '+c.name+' da mesa?'))setCartas(l=>l.filter(x=>x.id!==c.id))}}><Trash2 size={16}/></button><button aria-label={'Avançar '+c.name} disabled={i===stages.length-1} onClick={()=>jogar(c.id,stages[i+1])}><ChevronRight size={20}/></button></div>
-     </li>})}</ul>
-     {!pilha.length&&<span className="casa-vazia">Solte aqui</span>}
-    </section>})}</div>
+   <header><strong>Next CRM</strong><h1>{inteiro(total.open)}<small>em aberto</small></h1><p>{inteiro(total.won)} em negócios ganhos</p></header>
+   <div className="crm-funil" role="group" aria-label="Filtrar por etapa">{stages.map((s,i)=>{const r=leads.filter(l=>l.stage===s),v=r.reduce((a,l)=>a+l.value,0);return <button key={s} aria-pressed={filtro===s} className={filtro&&filtro!==s?'fora':''} style={{'--v':Math.max(v,1),'--i':i}} onClick={()=>setFiltro(f=>f===s?null:s)}><i/><span>{s}</span><b>{r.length}</b><small>{inteiro(v)}</small></button>})}</div>
+   <div className="crm-barra"><input value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Buscar cliente ou responsável" aria-label="Buscar cliente ou responsável"/><p role="status">{aviso}</p><button className={nova?'lk':'bt'} aria-expanded={nova} onClick={()=>setNova(v=>!v)}>{nova?'Fechar':'Nova oportunidade'}</button></div>
+   {nova&&<form onSubmit={criar}><label>Empresa<input name="nome" required maxLength={80} autoFocus/></label><label>Responsável<input name="resp" maxLength={80}/></label><label>Valor (R$)<input name="valor" type="number" min="0" max="100000000" step=".01" required/></label><label>Etapa<select name="etapa">{stages.map(s=><option key={s}>{s}</option>)}</select></label><button className="bt">Adicionar</button></form>}
+   <ul className="crm-lista">{vis.map(l=><li key={l.id}><h2>{l.name}<small>{l.contact}</small></h2><select value={l.stage} aria-label={'Etapa de '+l.name} onChange={e=>{setLeads(r=>r.map(x=>x.id===l.id?{...x,stage:e.target.value}:x));setAviso(l.name+': '+e.target.value+'.')}}>{stages.map(s=><option key={s}>{s}</option>)}</select><b>{inteiro(l.value)}</b><button className="lk" aria-label={'Excluir '+l.name} onClick={()=>{if(confirm('Excluir esta oportunidade fictícia?'))setLeads(r=>r.filter(x=>x.id!==l.id))}}>Excluir</button></li>)}</ul>
+   {!vis.length&&<p className="vazio">Nenhuma oportunidade aqui.</p>}
   </main>
  </div>;
 }
