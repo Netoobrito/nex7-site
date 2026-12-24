@@ -13,7 +13,7 @@
 .aura-home .contact-grid>div h2 em{color:#5a8aff}
 
 /* Corte */
-.aura-home .btn,.aura-home .filters button,.aura-home .service-icon,.aura-home .process-big-icon{border-radius:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%,0 calc(var(--cut)*.93))}
+.aura-home .btn,.aura-home .filters button{border-radius:0;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%,0 calc(var(--cut)*.93))}
 .aura-home .btn:focus-visible,.aura-home .filters button:focus-visible,.aura-home .service-card:focus-visible,.aura-home .project-card a:focus-visible{outline-offset:-4px;outline-color:#fff}
 .aura-home .btn-primary,.aura-home .hero-actions .btn-primary{background:#0040fc;box-shadow:none}
 .aura-home .hero-actions .btn{border-radius:0;padding:17px 26px}
@@ -22,13 +22,13 @@
 .aura-home .nav-cta{--cut:10px;padding:11px 17px}
 .aura-home .filters button,.aura-home .filters button:hover,.aura-home .filters button.active{--cut:8px;border-color:transparent;padding:9px 16px}
 .aura-home .filters button.active{background:#0040fc;color:#fff}
-.aura-home .service-icon,.aura-home .process-big-icon{--cut:9px}
-.aura-home .service-card,.aura-home .project-card,.aura-home .process-steps li,.about-art,.aura-home .contact-form{--cut:34px;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
+
+.aura-home .service-card,.aura-home .project-card,.about-art,.aura-home .contact-form{--cut:34px;border:0;border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
 .aura-home .about-art{--cut:72px;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%,0 calc(var(--cut)*.93))}
 .aura-home .service-card:hover,.aura-home .project-card:hover{background:color-mix(in srgb,var(--brand) 13%,var(--card))}
 .aura-home .service-visual{border-bottom:0}
 .aura-home .service-visual,.aura-home .project-preview{--cut:34px;clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)*.93),calc(100% - var(--cut)) 100%,0 100%)}
-:root:not([data-theme=dark]) .aura-home .service-card,:root:not([data-theme=dark]) .aura-home .process-steps li{background:#eaf0fc}
+:root:not([data-theme=dark]) .aura-home .service-card{background:#eaf0fc}
 .aura-home .faq-item{border-radius:0}
 
 /* Passagem entre seções: a borda sobe no mesmo ângulo da logo */
@@ -58,18 +58,18 @@
  .aura-home .projects-section,.aura-home .about-section{padding-top:calc(62px + var(--step-y))}
  .aura-home .contact-section{padding-top:calc(60px + var(--step-y))!important}
  .aura-home .services-section,.aura-home .process-section,.aura-home .faq-section{padding-bottom:calc(62px + var(--step-y))}
- .aura-home .service-card,.aura-home .project-card,.aura-home .process-steps li,.aura-home .contact-form{--cut:24px}
+ .aura-home .service-card,.aura-home .project-card,.aura-home .contact-form{--cut:24px}
 }
 @media(max-width:500px){.aura-home .hero-actions{margin-inline:0;max-width:none;justify-content:stretch}}
-:root:not([data-theme=dark]) .aura-home .service-icon,:root:not([data-theme=dark]) .aura-home .process-big-icon{background:#fff}
+
 
 /* Contraste de peso: a frase entra fina e a palavra principal fecha bem grossa */
 .aura-home .hero h1,.aura-home h2{font-weight:260;letter-spacing:-.04em}
 .aura-home .hero h1 em,.aura-home h2 em{font-weight:880;letter-spacing:-.035em}
 .aura-home h3{font-weight:760}
 .aura-home .hero-copy>p,.aura-home .about-content>p,.aura-home .contact-grid>div>p{font-family:var(--wide);font-stretch:106%;font-weight:330}
-.aura-home .service-body p,.aura-home .process-steps p{font-family:var(--wide);font-stretch:104%;font-weight:360}
-.aura-home .process-number{font-family:var(--wide);font-stretch:125%;font-weight:260;font-size:22px}
+.aura-home .service-body p{font-family:var(--wide);font-stretch:104%;font-weight:360}
+
 .aura-home .hero-copy>p{max-width:520px}
 
 /* Dois irmãos: ao clicar numa foto ela desliza, a outra vira uma faixa e o texto abre no espaço */
