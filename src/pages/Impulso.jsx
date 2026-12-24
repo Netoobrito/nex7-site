@@ -1,7 +1,58 @@
 import React,{useState} from 'react';
-import {ArrowRight,ArrowUpRight,Check,Layers,BarChart3,Kanban,Calendar,Workflow,Menu,X,Sparkles,Plus,Clock,Users,Zap} from 'lucide-react';
-import {DemoBar} from '../components/UI';
-const features=[{icon:Kanban,title:'Organização de tarefas',text:'Visualize demandas, responsáveis e prazos.'},{icon:Calendar,title:'Planejamento integrado',text:'Organize a semana com prioridades definidas.'},{icon:BarChart3,title:'Visão de progresso',text:'Acompanhe o andamento do trabalho da equipe.'},{icon:Workflow,title:'Fluxos automatizados',text:'Reduza tarefas manuais com regras personalizadas.'}];
-const plans=[{name:'Essencial',month:39,year:31,features:['Gestão de tarefas','Calendário','1 equipe']},{name:'Pro',month:89,year:71,features:['Tudo do Essencial','Relatórios','Automações','Até 5 equipes']},{name:'Empresa',month:179,year:143,features:['Tudo do Pro','Equipes ilimitadas','Suporte prioritário']}];
-const go=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
-export default function Impulso({project}){const [annual,setAnnual]=useState(false),[menu,setMenu]=useState(false),[plan,setPlan]=useState('Pro'),[done,setDone]=useState(false);return <><DemoBar project={project}/><div className="impulso showcase"><header className="showcase-header"><div className="showcase-container"><button className="impulso-brand" onClick={()=>go('impulso-top')}><span><Zap size={23} fill="currentColor"/></span>impulso.</button><nav className={menu?'showcase-nav open':'showcase-nav'}>{[['Início','impulso-top'],['Recursos','impulso-features'],['Planos','impulso-plans']].map(([t,id])=><button key={id} onClick={()=>{go(id);setMenu(false)}}>{t}</button>)}</nav><button className="impulso-btn nav-cta" onClick={()=>go('impulso-contact')}>Solicitar demonstração <ArrowUpRight size={16}/></button><button className="showcase-menu" aria-label="Alternar menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header><main><section className="impulso-hero" id="impulso-top"><div className="showcase-container"><div className="impulso-kicker"><Sparkles size={16}/> ORGANIZE O TRABALHO DA SUA EQUIPE</div><h1>Seu trabalho em<br/> <em>um só lugar.</em></h1><p>Uma plataforma fictícia para centralizar tarefas, planejamento e processos de equipes. Conheça uma experiência de landing page focada em conversão.</p><div className="showcase-actions centered"><button className="impulso-btn" onClick={()=>go('impulso-contact')}>Quero experimentar <ArrowRight size={18}/></button><button className="impulso-outline" onClick={()=>go('impulso-features')}>Explorar recursos</button></div><div className="impulso-app-art" aria-label="Prévia ilustrativa do painel Impulso"><div className="impulso-app-sidebar"><strong>impulso.</strong><span>Visão geral</span><span>Projetos</span><span>Minha equipe</span><span>Calendário</span></div><div className="impulso-app-content"><div className="impulso-app-head"><div><small>Equipe de operações</small><strong>Projetos da semana</strong></div><span><Plus size={15}/> Nova tarefa</span></div><div className="impulso-metrics">{[['Tarefas','24'],['Em andamento','12'],['Concluídas','8']].map(([l,v])=><div key={l}><small>{l}</small><b>{v}</b></div>)}</div><div className="impulso-kanban">{[['A fazer',['Revisar proposta','Organizar documentos']],['Em andamento',['Planejar campanha','Atualizar indicadores']],['Concluído',['Reunião de equipe','Configurar projeto']]].map(([l,items])=><div key={l}><strong>{l}</strong>{items.map(t=><article key={t}><span>{t}</span><small><Clock size={12}/> Esta semana</small></article>)}</div>)}</div></div></div></div></section><section className="showcase-section" id="impulso-features"><div className="showcase-container"><div className="impulso-kicker">RECURSOS</div><h2>Menos retrabalho. Mais clareza.</h2><p className="showcase-intro">Tudo o que sua equipe precisa para manter o trabalho organizado.</p><div className="impulso-features">{features.map(({icon:I,title,text})=><article key={title}><span><I size={25}/></span><h3>{title}</h3><p>{text}</p></article>)}</div></div></section><section className="impulso-pricing" id="impulso-plans"><div className="showcase-container"><div className="impulso-kicker">PLANOS DEMONSTRATIVOS</div><h2>Um plano para cada fase.</h2><p className="showcase-intro">Valores fictícios para ilustrar uma página comercial; não há contratação ou cobrança.</p><div className="billing-switch"><button className={!annual?'active':''} onClick={()=>setAnnual(false)} aria-pressed={!annual}>Mensal</button><button className={annual?'active':''} onClick={()=>setAnnual(true)} aria-pressed={annual}>Anual</button></div><div className="showcase-three">{plans.map(p=><article key={p.name} className={'pricing-card '+(p.name==='Pro'?'featured':'')}><h3>{p.name}</h3><p className="price">R$ {annual?p.year:p.month}<small>/mês</small></p><span className="billing-detail">{annual?'Preço mensal equivalente · anual fictício':'Cobrança mensal fictícia'}</span><ul>{p.features.map(f=><li key={f}><Check size={16}/>{f}</li>)}</ul><button className={p.name==='Pro'?'impulso-btn':'impulso-outline'} onClick={()=>{setPlan(p.name);setDone(false);go('impulso-contact')}}>Escolher {p.name} <ArrowRight size={16}/></button></article>)}</div></div></section><section className="showcase-section" id="impulso-contact"><div className="showcase-container impulso-contact"><div><div className="impulso-kicker">COMECE AQUI</div><h2>Conheça uma experiência mais organizada.</h2><p>Solicite uma demonstração fictícia do produto para entender como uma página comercial pode captar oportunidades.</p></div><form onSubmit={e=>{e.preventDefault();setDone(true)}}><label>Seu nome<input name="name" required placeholder="Nome"/></label><label>E-mail corporativo<input name="email" type="email" required placeholder="voce@empresa.com"/></label><label>Plano de interesse<select value={plan} onChange={e=>setPlan(e.target.value)}>{plans.map(p=><option key={p.name}>{p.name}</option>)}</select></label><button type="submit" className="impulso-btn">Simular solicitação <ArrowRight size={17}/></button>{done&&<div className="showcase-success" role="status">Solicitação simulada para o plano {plan}. Nenhum cadastro ou cobrança real foi realizado.</div>}</form></div></section></main><footer className="impulso-footer"><div className="showcase-container"><strong>impulso.</strong><p>Landing page fictícia criada pela NEX7.</p><a href="#projetos">Portfólio NEX7 ↗</a></div></footer></div></>}
+import {ArrowRight} from 'lucide-react';
+import DemoBar from '../components/DemoBar';
+import '../styles/marcas/impulso.css';
+
+const colunas=['Parado','Andando','Entregue'];
+const inicio=[['Revisar proposta',0],['Planejar campanha',1],['Organizar documentos',0],['Atualizar indicadores',1],['Reunião de equipe',2]].map(([nome,em],id)=>({id,nome,em}));
+const recursos=[
+ ['Tarefas','Quem faz, o que faz e até quando.'],
+ ['Semana','O planejamento inteiro numa tela só.'],
+ ['Progresso','Dá para ver o time avançando.'],
+ ['Automação','O repetitivo anda sozinho.'],
+];
+const planos=[
+ {nome:'Essencial',mes:39,ano:31,itens:['Tarefas','Calendário','1 equipe']},
+ {nome:'Pro',mes:89,ano:71,itens:['Tudo do Essencial','Relatórios','Automações','Até 5 equipes']},
+ {nome:'Empresa',mes:179,ano:143,itens:['Tudo do Pro','Equipes ilimitadas','Suporte prioritário']},
+];
+const ir=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+
+export default function Impulso(){
+ const [tarefas,setTarefas]=useState(inicio),[anual,setAnual]=useState(false),[plano,setPlano]=useState('Pro'),[pronto,setPronto]=useState(false);
+ const entregues=tarefas.filter(t=>t.em===2).length,tudo=entregues===tarefas.length;
+ const empurrar=id=>setTarefas(l=>l.map(t=>t.id===id?{...t,em:Math.min(t.em+1,2)}:t));
+ return <div className="marca impulso"><DemoBar/>
+  <main>
+   <section className="im-topo">
+    <header><strong>impulso</strong><nav><button onClick={()=>ir('im-recursos')}>Recursos</button><button onClick={()=>ir('im-planos')}>Planos</button><button className="im-preto" onClick={()=>ir('im-teste')}>Testar</button></nav></header>
+    <h1><span>Empurre</span><span>o trabalho</span><span>pra frente</span></h1>
+    <div className="im-pista">
+     <div className="im-placar"><p>{tudo?'Tudo entregue!':'Clique numa tarefa e dê um empurrão.'}</p><div role="status" aria-label={entregues+' de '+tarefas.length+' entregues'}>{tarefas.map((t,i)=><i key={t.id} className={i<entregues?'cheio':''}/>)}<b>{entregues}/{tarefas.length}</b></div>{tudo&&<button onClick={()=>setTarefas(inicio)}>De novo</button>}</div>
+     <div className="im-colunas" aria-hidden="true">{colunas.map(c=><span key={c}>{c}</span>)}</div>
+     <ul>{tarefas.map(t=><li key={t.id} style={{'--em':t.em}}><button disabled={t.em===2} onClick={()=>empurrar(t.id)} aria-label={t.nome+', '+colunas[t.em]+(t.em<2?'. Empurrar':'')}><span>{t.nome}</span>{t.em<2&&<ArrowRight size={22} strokeWidth={3}/>}</button></li>)}</ul>
+    </div>
+   </section>
+
+   <div className="im-faixa" aria-hidden="true"><div>{[0,1].map(k=><span key={k}>menos reunião / mais entrega / menos planilha / mais ritmo / </span>)}</div></div>
+
+   <section className="im-recursos" id="im-recursos"><h2>Quatro peças. Nenhuma sobrando.</h2><ul>{recursos.map(([n,t])=><li key={n}><h3>{n}</h3><p>{t}</p></li>)}</ul></section>
+
+   <section className="im-planos" id="im-planos">
+    <div className="im-planos-topo"><h2>Escolha a velocidade</h2><div className="im-chave" role="group" aria-label="Cobrança">{[['Mensal',false],['Anual, 20% menos',true]].map(([n,v])=><button key={n} aria-pressed={anual===v} onClick={()=>setAnual(v)}>{n}</button>)}</div></div>
+    <ul>{planos.map((p,i)=><li key={p.nome} style={{'--v':i}}><button onClick={()=>{setPlano(p.nome);setPronto(false);ir('im-teste')}}><h3>{p.nome}</h3><span>{p.itens.join(', ')}</span><strong><small>R$</small>{anual?p.ano:p.mes}<small>/mês</small></strong><ArrowRight size={34} strokeWidth={3}/></button></li>)}</ul>
+   </section>
+
+   <section className="im-teste" id="im-teste"><h2>Bora testar?</h2>
+    <form onSubmit={e=>{e.preventDefault();setPronto(true)}}>
+     <label>Nome<input name="nome" required maxLength={80}/></label>
+     <label>E-mail<input name="email" type="email" required maxLength={120}/></label>
+     <fieldset><legend>Plano</legend>{planos.map(p=><label key={p.nome}><input type="radio" name="plano" checked={plano===p.nome} onChange={()=>setPlano(p.nome)}/><span>{p.nome}</span></label>)}</fieldset>
+     <button>Dar o primeiro empurrão <ArrowRight size={24} strokeWidth={3}/></button>
+     {pronto&&<p role="status">Pedido do plano {plano} simulado. Nenhum cadastro ou cobrança foi feito.</p>}
+    </form>
+   </section>
+   <footer className="im-rodape"><strong>impulso</strong><span>Marca fictícia. Página criada pela NEX7.</span></footer>
+  </main>
+ </div>;
+}

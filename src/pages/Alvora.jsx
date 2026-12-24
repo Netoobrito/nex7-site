@@ -1,7 +1,72 @@
-import React,{useState} from 'react';
-import {ArrowUpRight,ArrowRight,Check,Target,TrendingUp,Users,Building2,Route,BarChart3,Globe,Mail,Menu,X,CalendarDays} from 'lucide-react';
-import {DemoBar,Notice} from '../components/UI';
-const solutions=[{icon:Target,title:'Estratégia empresarial',text:'Transforme objetivos em planos de ação, com prioridades, indicadores e acompanhamento.'},{icon:TrendingUp,title:'Gestão comercial',text:'Estruture processos comerciais, organize seu funil e melhore a gestão das oportunidades.'},{icon:Route,title:'Eficiência operacional',text:'Mapeie processos e identifique oportunidades de simplificação e redução de retrabalho.'}];
-const faq=[['Para quais empresas a Alvora trabalha?','Este site fictício apresenta consultoria para pequenas e médias empresas de diferentes segmentos.'],['Como funciona o primeiro contato?','O cliente apresenta sua necessidade e a equipe define uma conversa para entender o cenário antes de elaborar a proposta.'],['A consultoria é presencial?','O atendimento poderia ser presencial ou remoto, conforme o serviço e a disponibilidade da empresa.'],['Qual é o investimento?','O escopo e o valor seriam definidos após uma conversa. Nenhum serviço é contratado nesta demonstração.']];
-const go=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
-export default function Alvora({project}){const [menu,setMenu]=useState(false),[submitted,setSubmitted]=useState(false);return <><DemoBar project={project}/><div className="alvora showcase"><header className="showcase-header"><div className="showcase-container"><button className="alvora-brand" onClick={()=>go('alvora-top')} aria-label="Alvora, início"><span className="alvora-mark"><i/><i/><i/></span>alvora<span>.</span></button><nav className={menu?'showcase-nav open':'showcase-nav'}>{[['Início','alvora-top'],['Serviços','alvora-services'],['Sobre','alvora-about'],['Dúvidas','alvora-faq']].map(([t,id])=><button key={id} onClick={()=>{go(id);setMenu(false)}}>{t}</button>)}</nav><button className="alvora-btn nav-cta" onClick={()=>go('alvora-contact')}>Agendar conversa <ArrowUpRight size={16}/></button><button className="showcase-menu" aria-label="Alternar menu" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button></div></header><main><section className="alvora-hero" id="alvora-top"><div className="showcase-container alvora-hero-grid"><div><div className="alvora-kicker"><span/> CONSULTORIA EMPRESARIAL</div><h1>Cresça com clareza e <em>estratégia.</em></h1><p>Ajudamos empresas a organizar seus processos, tomar decisões com mais confiança e construir um plano de crescimento sustentável.</p><div className="showcase-actions"><button className="alvora-btn" onClick={()=>go('alvora-contact')}>Conversar com especialista <ArrowUpRight size={17}/></button><button className="alvora-link" onClick={()=>go('alvora-services')}>Conhecer serviços <ArrowRight size={17}/></button></div></div><div className="alvora-visual"><div className="alvora-visual-head"><span className="alvora-logo-art">a.</span><span>PLANEJAMENTO ESTRATÉGICO</span></div><div className="alvora-visual-inner"><span>Seu plano de crescimento</span><strong>Estratégia,<br/> execução e evolução.</strong><div className="alvora-bars">{[28,43,39,58,70,66,91].map((h,i)=><i key={i} style={{height:h+'%'}}/>)}</div><div className="alvora-chart-footer"><span>Diagnóstico</span><ArrowRight size={17}/><span>Plano de ação</span><ArrowRight size={17}/><span>Evolução</span></div></div><div className="alvora-visual-brand">alvora.</div></div></div></section><div className="alvora-strip"><div className="showcase-container"><span><Building2/> Empresas</span><span><Target/> Planejamento</span><span><BarChart3/> Acompanhamento</span><span><Users/> Parceria</span></div></div><section className="showcase-section" id="alvora-services"><div className="showcase-container"><div className="alvora-kicker">SOLUÇÕES</div><h2>Da estratégia à execução.</h2><p className="showcase-intro">O suporte certo para cada etapa do seu negócio.</p><div className="showcase-three">{solutions.map(({icon:I,title,text})=><article className="alvora-card" key={title}><span><I size={26}/></span><h3>{title}</h3><p>{text}</p><button onClick={()=>go('alvora-contact')}>Conhecer solução <ArrowUpRight size={16}/></button></article>)}</div></div></section><section className="alvora-split" id="alvora-about"><div className="showcase-container alvora-about"><div className="alvora-about-art"><span>alvora.</span><strong>Entender.<br/>Planejar.<br/>Transformar.</strong></div><div><div className="alvora-kicker">NOSSA ABORDAGEM</div><h2>Próximos de quem faz o negócio acontecer.</h2><p>A Alvora é uma marca fictícia de consultoria criada para demonstrar um site institucional completo. Uma proposta visual que valoriza confiança, organização e atendimento personalizado.</p><ul>{['Diagnóstico da realidade da empresa','Plano de ação personalizado','Acompanhamento das etapas'].map(t=><li key={t}><Check size={19}/>{t}</li>)}</ul></div></div></section><section className="showcase-section" id="alvora-faq"><div className="showcase-container faq-layout"><div><div className="alvora-kicker">DÚVIDAS FREQUENTES</div><h2>Vamos esclarecer?</h2></div><div>{faq.map(([q,a])=><details className="showcase-faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section><section className="alvora-contact" id="alvora-contact"><div className="showcase-container alvora-contact-grid"><div><div className="alvora-kicker">CONTATO</div><h2>O primeiro passo começa aqui.</h2><p>Conte um pouco sobre sua empresa e seu objetivo.</p></div><form onSubmit={e=>{e.preventDefault();setSubmitted(true)}}><label>Nome<input required name="name" placeholder="Seu nome" maxLength={100}/></label><label>E-mail<input type="email" name="email" required placeholder="voce@empresa.com"/></label><label>Interesse<select required name="interest"><option>Estratégia empresarial</option><option>Gestão comercial</option><option>Eficiência operacional</option></select></label><label>Como podemos ajudar?<textarea name="message" rows={3} required placeholder="Sua necessidade" maxLength={500}/></label><button className="alvora-btn" type="submit">Simular solicitação <ArrowUpRight size={17}/></button>{submitted&&<div className="showcase-success" role="status">Solicitação simulada! Nenhuma mensagem foi enviada.</div>}</form></div></section></main><footer className="alvora-footer"><div className="showcase-container"><span className="alvora-brand">alvora.</span><p>Site de exemplo desenvolvido pela NEX7. Marca e informações fictícias.</p><a href="#projetos">Portfólio NEX7 ↗</a></div></footer></div></>}
+import React,{useEffect,useRef,useState} from 'react';
+import {ArrowRight,Plus} from 'lucide-react';
+import DemoBar from '../components/DemoBar';
+import '../styles/marcas/alvora.css';
+
+const fases=[
+ {hora:'5h',nome:'Diagnóstico',texto:'Ainda está escuro. Olhamos números, processos e pessoas para entender onde a empresa está.'},
+ {hora:'6h',nome:'Plano de ação',texto:'A primeira luz. Definimos poucas prioridades, com responsáveis, prazos e indicadores.'},
+ {hora:'7h',nome:'Evolução',texto:'O dia começou. Acompanhamos cada etapa e ajustamos o caminho junto com a sua equipe.'},
+];
+const servicos=[
+ ['Estratégia empresarial','Transformamos objetivos em planos de ação, com prioridades, indicadores e acompanhamento.',['Planejamento anual','Indicadores','Reuniões de acompanhamento']],
+ ['Gestão comercial','Estruturamos o processo de vendas, organizamos o funil e melhoramos a gestão das oportunidades.',['Funil de vendas','Metas da equipe','Propostas']],
+ ['Eficiência operacional','Mapeamos processos para simplificar o que é complicado e reduzir o retrabalho.',['Mapa de processos','Padronização','Automação']],
+];
+const duvidas=[
+ ['Para quais empresas a Alvora trabalha?','Pequenas e médias empresas de diferentes segmentos.'],
+ ['Como funciona o primeiro contato?','Você conta o que precisa e marcamos uma conversa para entender o cenário antes de qualquer proposta.'],
+ ['A consultoria é presencial?','Pode ser presencial ou remota, conforme o serviço e a sua disponibilidade.'],
+ ['Qual é o investimento?','O escopo e o valor são definidos depois da conversa. Este site é um exemplo e nada é contratado aqui.'],
+];
+const ir=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
+
+export default function Alvora(){
+ const [t,setT]=useState(0),[aberto,setAberto]=useState(0),[enviado,setEnviado]=useState(false);
+ const mexeu=useRef(false);
+ useEffect(()=>{ // o sol nasce sozinho até o meio, a não ser que a pessoa mexa antes
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){setT(50);return}
+  let id;const t0=performance.now();
+  const passo=agora=>{if(mexeu.current)return;const k=Math.min((agora-t0-300)/2600,1);if(k>0)setT(50*(1-(1-k)**3));if(k<1)id=requestAnimationFrame(passo)};
+  id=requestAnimationFrame(passo);return()=>cancelAnimationFrame(id);
+ },[]);
+ const mover=v=>{mexeu.current=true;setT(v)};
+ const fase=t<34?0:t<75?1:2,x=t/100;
+ return <div className="marca alvora"><DemoBar/>
+  <main>
+   <section className="ceu" style={{'--aurora':Math.min(x*2,1),'--dia':Math.max(0,x*2-1),'--sol':x}}>
+    <div className="ceu-aurora"/><div className="ceu-dia"/><div className="ceu-sol"/>
+    <svg className="ceu-serra" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+     <path className="s1" d="M0 190C130 150 210 90 330 120s170 90 300 60 200-130 340-110 190 110 290 100 130-40 180-60V420H0Z"/>
+     <path className="s2" d="M0 260c140-30 220-90 360-70s200 90 350 80 230-110 390-90 220 80 340 60V420H0Z"/>
+     <path className="s3" d="M0 330c200-70 340-30 520-10s330 40 500-10 280-50 420-20V420H0Z"/>
+    </svg>
+    <header><strong>alvora</strong><nav>{[['Serviços','servicos'],['Dúvidas','duvidas']].map(([n,id])=><button key={id} onClick={()=>ir(id)}>{n}</button>)}<button className="al-falar" onClick={()=>ir('conversa')}>Agendar conversa</button></nav></header>
+    <div className="ceu-texto"><h1>Clareza para a sua empresa crescer.</h1><p>Consultoria para organizar processos, decidir com confiança e crescer com um plano.</p></div>
+    <div className="ceu-hora">
+     <p aria-live="polite"><b>{fases[fase].nome}</b>{fases[fase].texto}</p>
+     <input type="range" min="0" max="100" step="1" value={t} onChange={e=>mover(+e.target.value)} aria-label="Arraste para ver o dia nascer" aria-valuetext={fases[fase].nome}/>
+     <div className="ceu-marcos">{fases.map((f,i)=><button key={f.hora} className={fase===i?'ativo':''} onClick={()=>mover(i*50)}>{f.hora}<span>{f.nome}</span></button>)}</div>
+    </div>
+   </section>
+
+   <section className="al-servicos" id="servicos"><h2>O que fazemos</h2>
+    <ul>{servicos.map(([nome,texto,itens],i)=><li key={nome} className={aberto===i?'aberto':''}>
+     <button aria-expanded={aberto===i} onClick={()=>setAberto(aberto===i?-1:i)}><span>{nome}</span><Plus size={30} strokeWidth={1.4}/></button>
+     <div><div><p>{texto}</p><ul>{itens.map(x=><li key={x}>{x}</li>)}</ul></div></div>
+    </li>)}</ul>
+   </section>
+
+   <section className="al-duvidas" id="duvidas"><h2>Antes de conversar</h2><dl>{duvidas.map(([p,r])=><div key={p}><dt>{p}</dt><dd>{r}</dd></div>)}</dl></section>
+
+   <section className="al-conversa" id="conversa">
+    {enviado?<div className="al-ok" role="status"><h2>Combinado. Até logo!</h2><p>Esta é uma demonstração: nenhuma mensagem foi enviada.</p><button onClick={()=>setEnviado(false)}>Escrever outra</button></div>:
+    <form onSubmit={e=>{e.preventDefault();setEnviado(true)}}>
+     <p>Olá, eu sou <input name="nome" aria-label="Seu nome" placeholder="seu nome" required maxLength={80}/>. Quero conversar sobre <select name="tema" aria-label="Assunto">{servicos.map(([s])=><option key={s}>{s.toLowerCase()}</option>)}</select> e meu e-mail é <input name="email" type="email" aria-label="Seu e-mail" placeholder="voce@empresa.com" required maxLength={120}/>.</p>
+     <button>Agendar conversa <ArrowRight size={20}/></button>
+    </form>}
+    <footer><strong>alvora</strong><span>Marca fictícia. Site criado pela NEX7.</span></footer>
+   </section>
+  </main>
+ </div>;
+}

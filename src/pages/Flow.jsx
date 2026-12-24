@@ -1,8 +1,67 @@
-import React,{useState} from 'react';
-import {Workflow,Mail,FileCheck,Database,Clock,CheckCircle2,AlertTriangle,Play,History,FileText} from 'lucide-react';
-import {DemoShell,Panel,Stat,Field,Button,Notice,Status,Empty} from '../components/UI';
+import React,{useEffect,useRef,useState} from 'react';
+import DemoBar from '../components/DemoBar';
 import {useStorage} from '../utils/useStorage';
 import {uid} from '../utils/domain';
-const defaultRuns=[{id:'f1',name:'NF-0042.pdf',type:'Nota fiscal',sender:'Fornecedor exemplo',status:'Concluído',date:'Exemplo inicial'},{id:'f2',name:'pedido-018.pdf',type:'Pedido de compra',sender:'Compras',status:'Revisão',date:'Exemplo inicial'}];
-export default function Flow({project}){const [history,setHistory,reset]=useStorage('flow-v1',defaultRuns),[stage,setStage]=useState(-1),[notice,setNotice]=useState(null),[filter,setFilter]=useState('Todos');function run(e){e.preventDefault();const f=new FormData(e.currentTarget),missing=!f.get('attachment')||f.get('type')==='Documento desconhecido';setStage(missing?0:2);setHistory(rows=>[{id:uid(),name:f.get('file').trim(),type:f.get('type'),sender:f.get('sender').trim(),status:missing?'Revisão':'Concluído',date:new Date().toLocaleString('pt-BR')},...rows]);setNotice({tone:missing?'error':'success',text:missing?'O documento foi enviado para revisão: tipo não reconhecido ou anexo ausente.':'Fluxo simulado concluído: documento classificado e registrado.'})}
- return <DemoShell project={project} icon={Workflow} title="Automação de documentos" onReset={()=>{if(confirm('Reiniciar histórico fictício?')){reset();setStage(-1);setNotice(null)}}} nav={[{label:'Execuções',target:'flow-stats',icon:Clock},{label:'Fluxo de trabalho',target:'flow-diagram',icon:Workflow},{label:'Nova execução',target:'flow-run',icon:Play},{label:'Histórico',target:'flow-history',icon:History}]}><div className="stats-grid three" id="flow-stats"><Stat label="Execuções" value={history.length} icon={Clock}/><Stat label="Concluídas" value={history.filter(r=>r.status==='Concluído').length} icon={CheckCircle2}/><Stat label="Em revisão" value={history.filter(r=>r.status==='Revisão').length} icon={AlertTriangle}/></div><Panel title="Fluxo de trabalho" subtitle="Simule a triagem de documentos recebidos e veja cada etapa."><div className="flow-diagram" id="flow-diagram">{[[Mail,'Receber documento','E-mail ou formulário'],[FileCheck,'Classificar e validar','Identificar tipo e anexo'],[Database,'Registrar','Adicionar ao controle']].map(([I,t,d],i)=><div key={t} className={'workflow-node '+(stage>=i?'complete':'')}><span><I size={25}/></span><strong>{t}</strong><small>{d}</small>{stage>=i&&<CheckCircle2 className="workflow-check" size={18}/>}</div>)}</div></Panel><Panel title="Executar automação" subtitle="Informe um documento fictício; não há upload nem comunicação com serviços externos."><form id="flow-run" onSubmit={run}><div className="form-grid three"><Field label="Nome do arquivo"><input name="file" defaultValue="documento-exemplo.pdf" required maxLength={100}/></Field><Field label="Remetente ou setor"><input name="sender" defaultValue="Fornecedor exemplo" required maxLength={80}/></Field><Field label="Tipo"><select name="type"><option>Nota fiscal</option><option>Pedido de compra</option><option>Relatório</option><option>Contrato</option><option>Documento desconhecido</option></select></Field></div><label className="checkbox-label"><input type="checkbox" name="attachment" defaultChecked/> Documento possui anexo válido (simulado)</label><Button type="submit"><Play size={18}/> Executar fluxo</Button><Notice tone={notice?.tone}>{notice?.text}</Notice></form></Panel><Panel title="Histórico de execuções" actions={<select aria-label="Filtrar status" value={filter} onChange={e=>setFilter(e.target.value)}>{['Todos','Concluído','Revisão'].map(s=><option key={s}>{s}</option>)}</select>}><div className="table-wrap" id="flow-history"><table><thead><tr><th>Documento</th><th>Tipo</th><th>Origem</th><th>Execução</th><th>Status</th><th>Ações</th></tr></thead><tbody>{history.filter(r=>filter==='Todos'||r.status===filter).map(r=><tr key={r.id}><td><div className="table-file"><FileText size={17}/><strong>{r.name}</strong></div></td><td>{r.type}</td><td>{r.sender}</td><td>{r.date}</td><td><Status>{r.status}</Status></td><td>{r.status==='Revisão'&&<button className="small-button" onClick={()=>setHistory(rows=>rows.map(v=>v.id===r.id?{...v,status:'Concluído'}:v))}>Aprovar revisão</button>}</td></tr>)}</tbody></table>{!history.filter(r=>filter==='Todos'||r.status===filter).length&&<Empty/>}</div></Panel></DemoShell>}
+import '../styles/marcas/flow.css';
+
+// Cada tipo de documento é uma linha; todas passam pelas mesmas estações.
+const linhas=[
+ {n:1,nome:'Nota fiscal',cor:'#e3212f',y:60},
+ {n:2,nome:'Pedido de compra',cor:'#008c86',y:140},
+ {n:3,nome:'Relatório',cor:'#f5a300',y:220,escuro:true},
+ {n:4,nome:'Contrato',cor:'#7a3e9d',y:300},
+];
+const meio=i=>153+i*18;
+const curva=(x1,y1,x2,y2)=>{const m=(x1+x2)/2,d=Math.abs(y2-y1)/2;return `H${m-d} L${m+d} ${y2} H${x2}`};
+const rota=(i,ok)=>`M60 ${linhas[i].y} ${curva(60,linhas[i].y,400,meio(i))} H690 ${curva(690,meio(i),930,ok?62+i*18:300)}`;
+const exemplo=[['relatorio-nov.pdf',2,'Financeiro',true,'09:05'],['pedido-018.pdf',1,'Compras',false,'08:40'],['NF-0042.pdf',0,'Fornecedor Alfa',true,'08:12']].map(([nome,linha,origem,ok,hora],i)=>({id:'v'+i,nome,linha,origem,ok,hora}));
+const fases=['Partiu','Lendo o documento','Conferindo os dados','Chegou'];
+
+export default function Flow(){
+ const [viagens,setViagens,limpar]=useStorage('flow-linhas',exemplo);
+ const [linha,setLinha]=useState(0),[anexo,setAnexo]=useState(true),[trem,setTrem]=useState(null),[fase,setFase]=useState(-1),[fim,setFim]=useState(null),[soRevisao,setSoRevisao]=useState(false);
+ const caminho=useRef(null),vagao=useRef(null),mapa=useRef(null);
+ useEffect(()=>{
+  if(!trem)return;const p=caminho.current,L=p.getTotalLength();
+  const chegar=()=>{setFase(3);setFim(trem);setViagens(l=>[trem,...l].slice(0,40));setTrem(null)};
+  const por=k=>{const a=p.getPointAtLength(L*k),b=p.getPointAtLength(Math.min(L,L*k+2));vagao.current?.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${k<1?Math.atan2(b.y-a.y,b.x-a.x)*57.3:0})`);const m=mapa.current;if(m&&m.scrollWidth>m.clientWidth)m.scrollLeft=a.x/1000*m.scrollWidth-m.clientWidth/2;return a.x};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){chegar();return}
+  let id;const t0=performance.now(),dura=4200;
+  const passo=t=>{const k=Math.min(Math.max(t-t0,0)/dura,1),x=por(k);setFase(x<400?0:x<640?1:2);if(k<1)id=requestAnimationFrame(passo);else chegar()};
+  id=requestAnimationFrame(passo);return()=>cancelAnimationFrame(id);
+ },[trem]);
+ function partir(e){e.preventDefault();if(trem)return;const f=new FormData(e.currentTarget);setFim(null);setFase(0);if(innerWidth<900)mapa.current?.scrollIntoView({behavior:'smooth',block:'center'});
+  setTrem({id:uid(),nome:String(f.get('nome')).trim()||'documento.pdf',origem:String(f.get('origem')).trim()||'Sem origem',linha,ok:anexo,hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})}
+ const revisar=viagens.filter(v=>!v.ok).length,painel=viagens.filter(v=>!soRevisao||!v.ok);
+ const Bola=({i})=><i className="fl-bola" style={{background:linhas[i].cor,color:linhas[i].escuro?'#111':'#fff'}}>{linhas[i].n}</i>;
+ return <div className="marca flow"><DemoBar onReset={()=>{if(confirm('Reiniciar as viagens de exemplo?')){setTrem(null);limpar();setFim(null);setFase(-1);setSoRevisao(false)}}}/>
+  <main>
+   <header><h1>NextFlow</h1><p>Cada documento pega a sua linha e chega sozinho no lugar certo.</p></header>
+   <div className="fl-mapa" ref={mapa}><svg viewBox="0 0 1000 360" role="img" aria-label="Mapa: quatro linhas de documentos passam por Leitura e Conferência e chegam em Registrado ou em Revisão">
+    {linhas.map((l,i)=><g key={l.n} fill="none" stroke={l.cor} strokeWidth="13" strokeLinejoin="round" opacity={trem&&trem.linha!==i?.25:1}><path d={rota(i,true)}/></g>)}
+    <path d="M690 207 H738 L831 300 H930" fill="none" stroke="#111" strokeWidth="5" strokeDasharray="3 11" strokeLinecap="round"/>
+    {trem&&!trem.ok&&<path d={rota(trem.linha,false)} fill="none" stroke={linhas[trem.linha].cor} strokeWidth="13" strokeLinejoin="round"/>}
+    {linhas.map((l,i)=><g key={l.n}><circle cx="60" cy={l.y} r="17" fill={l.cor}/><text x="60" y={l.y+7} textAnchor="middle" className="num" style={{fill:l.escuro?'#111':'#fff'}}>{l.n}</text><text x="50" y={l.y-24}>{l.nome}</text></g>)}
+    {[[430,'Leitura',1],[640,'Conferência',2]].map(([x,n,f])=><g key={n} className={fase>=f?'on':''}><rect x={x-15} y="138" width="30" height="84" rx="15"/><text x={x} y="122" textAnchor="middle" className="est">{n}</text></g>)}
+    <g className={fim?.ok?'on':''}><rect x="915" y="46" width="30" height="86" rx="15"/><text x="945" y="30" textAnchor="end" className="est">Registrado</text></g>
+    <g className={fim&&!fim.ok?'on rev':''}><circle cx="930" cy="300" r="17"/><text x="945" y="342" textAnchor="end" className="est">Revisão</text></g>
+    {trem&&<><path ref={caminho} d={rota(trem.linha,trem.ok)} fill="none"/><g ref={vagao} className="fl-trem"><rect x="-34" y="-15" width="68" height="30" rx="9"/><rect x="-24" y="-7" width="13" height="11" rx="2" className="jan"/><rect x="-6" y="-7" width="13" height="11" rx="2" className="jan"/><rect x="12" y="-7" width="13" height="11" rx="2" className="jan"/></g></>}
+   </svg></div>
+   <div className="fl-baixo">
+    <form onSubmit={partir} style={{'--l':linhas[linha].cor,'--lt':linhas[linha].escuro?'#111':'#fff'}}>
+     <h2>Bilhete</h2>
+     <label>Documento<input name="nome" defaultValue="documento-exemplo.pdf" required maxLength={40}/></label>
+     <label>De onde vem<input name="origem" defaultValue="Fornecedor Beta" required maxLength={30}/></label>
+     <fieldset><legend>Linha</legend>{linhas.map((l,i)=><label key={l.n}><input type="radio" name="linha" checked={linha===i} onChange={()=>setLinha(i)}/><Bola i={i}/><span>{l.nome}</span></label>)}</fieldset>
+     <label className="fl-anexo"><input type="checkbox" checked={anexo} onChange={e=>setAnexo(e.target.checked)}/> Tem anexo válido</label>
+     <button disabled={!!trem}>{trem?fases[Math.max(fase,0)]+'...':'Embarcar'}</button>
+     <p role="status">{fim?(fim.ok?fim.nome+' chegou em Registrado.':fim.nome+' parou em Revisão: falta o anexo.'):''}</p>
+    </form>
+    <section className="fl-painel" aria-label="Chegadas"><div><h2>Chegadas</h2><button aria-pressed={soRevisao} onClick={()=>setSoRevisao(v=>!v)}>{soRevisao?'Ver todas':'Só revisão ('+revisar+')'}</button></div>
+     <ul>{painel.map(v=><li key={v.id}><time>{v.hora}</time><Bola i={v.linha}/><span><b>{v.nome}</b><small>{v.origem}</small></span>{v.ok?<em>Registrado</em>:<button onClick={()=>setViagens(l=>l.map(x=>x.id===v.id?{...x,ok:true}:x))} aria-label={'Liberar '+v.nome}>Liberar</button>}</li>)}</ul>
+     {!painel.length&&<p>Nenhum documento parado.</p>}
+    </section>
+   </div>
+  </main>
+ </div>;
+}

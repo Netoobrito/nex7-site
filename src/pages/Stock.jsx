@@ -1,10 +1,50 @@
 import React,{useState} from 'react';
-import {Package,Boxes,AlertTriangle,Search,Plus,ArrowDownToLine,ArrowUpFromLine,History,LayoutDashboard} from 'lucide-react';
-import {DemoShell,Panel,Stat,Field,Notice,Button,Empty,Status} from '../components/UI';
+import {Delete} from 'lucide-react';
+import DemoBar from '../components/DemoBar';
 import {useStorage} from '../utils/useStorage';
 import {uid,stockStatus,applyMovement,normalize} from '../utils/domain';
-const seed=[{id:'s1',name:'Produto A',sku:'SKU-001',qty:24,min:5,category:'Office'},{id:'s2',name:'Produto B',sku:'SKU-002',qty:3,min:5,category:'Insumos'},{id:'s3',name:'Produto C',sku:'SKU-003',qty:18,min:8,category:'Equipamentos'},{id:'s4',name:'Produto D',sku:'SKU-004',qty:12,min:4,category:'Insumos'}];
-export default function Stock({project}){const [items,setItems,reset]=useStorage('stock-v1',seed),[logs,setLogs,resetLogs]=useStorage('stock-logs-v1',[]),[search,setSearch]=useState(''),[status,setStatus]=useState('Todos'),[notice,setNotice]=useState(null),[addNotice,setAddNotice]=useState('');const low=items.filter(i=>i.qty<=i.min).length,visible=items.filter(i=>normalize(i.name+' '+i.sku+' '+i.category).includes(normalize(search))&&(status==='Todos'||(status==='Estoque baixo'?i.qty<=i.min:i.qty>i.min)));
- function movement(e){e.preventDefault();const f=new FormData(e.currentTarget),res=applyMovement(items,f.get('item'),f.get('type'),f.get('qty'));if(!res.ok){setNotice({tone:'error',text:res.error});return}setItems(res.items);setLogs(l=>[{id:uid(),item:res.item.name,type:f.get('type'),qty:Number(f.get('qty')),date:new Date().toLocaleString('pt-BR')},...l]);setNotice({tone:'success',text:'Movimentação registrada. Saldo atualizado.'});e.currentTarget.reset()}
- function add(e){e.preventDefault();const f=new FormData(e.currentTarget);if(!String(f.get('name')).trim()||!String(f.get('sku')).trim()){setAddNotice('Informe o nome e o SKU.');return}if(items.some(x=>normalize(x.sku)===normalize(f.get('sku')))){setAddNotice('SKU já cadastrado. Use outro código.');return}setItems(i=>[...i,{id:uid(),name:f.get('name').trim(),sku:f.get('sku').trim(),category:f.get('category').trim()||'Geral',qty:Number(f.get('qty')),min:Number(f.get('min'))}]);setAddNotice('Produto adicionado à demonstração.');e.currentTarget.reset()}
- return <DemoShell project={project} icon={Package} title="Controle de estoque" onReset={()=>{if(confirm('Reiniciar estoque e histórico fictícios?')){reset();resetLogs();setNotice(null);setAddNotice('')}}} nav={[{label:'Visão geral',target:'stock-stats',icon:LayoutDashboard},{label:'Produtos',target:'stock-table',icon:Boxes},{label:'Movimentação',target:'stock-movement',icon:ArrowUpFromLine},{label:'Histórico',target:'stock-logs',icon:History}]}><div className="stats-grid three" id="stock-stats"><Stat label="Produtos cadastrados" value={items.length} icon={Package}/><Stat label="Unidades em estoque" value={items.reduce((a,i)=>a+i.qty,0)} icon={Boxes}/><Stat label="Estoque baixo" value={low} icon={AlertTriangle} detail="Ao atingir o mínimo definido"/></div><Panel title="Produtos" subtitle="Pesquise por nome, código e categoria." actions={<span className="count-chip">{visible.length} encontrados</span>}><div className="toolbar" id="stock-table"><div className="search"><Search size={17}/><input aria-label="Buscar produto" placeholder="Buscar produto ou SKU" value={search} onChange={e=>setSearch(e.target.value)}/></div><select aria-label="Filtrar estoque" value={status} onChange={e=>setStatus(e.target.value)}>{['Todos','Normal','Estoque baixo'].map(x=><option key={x}>{x}</option>)}</select></div><div className="table-wrap"><table><thead><tr><th>Produto / SKU</th><th>Categoria</th><th>Saldo</th><th>Mínimo</th><th>Status</th></tr></thead><tbody>{visible.map(i=><tr key={i.id}><td><strong>{i.name}</strong><small className="table-muted">{i.sku}</small></td><td>{i.category}</td><td><strong>{i.qty}</strong></td><td>{i.min}</td><td><Status>{stockStatus(i)}</Status></td></tr>)}</tbody></table>{!visible.length&&<Empty/>}</div></Panel><div className="workspace-columns"><Panel title="Movimentação" subtitle="Registre entradas e saídas fictícias."><form id="stock-movement" onSubmit={movement}><Field label="Produto"><select name="item">{items.map(i=><option value={i.id} key={i.id}>{i.name} ({i.qty} un.)</option>)}</select></Field><div className="form-grid"><Field label="Tipo"><select name="type"><option>Entrada</option><option>Saída</option></select></Field><Field label="Quantidade"><input name="qty" type="number" required min="1" max="9999" step="1" defaultValue="1"/></Field></div><Button type="submit"><ArrowUpFromLine size={17}/> Registrar movimentação</Button><Notice tone={notice?.tone}>{notice?.text}</Notice></form></Panel><Panel title="Novo produto" subtitle="Crie um item com quantidade inicial e estoque mínimo."><form onSubmit={add}><div className="form-grid"><Field label="Nome"><input name="name" required maxLength={80}/></Field><Field label="SKU"><input name="sku" required maxLength={25}/></Field><Field label="Categoria" wide><input name="category" placeholder="Geral" maxLength={50}/></Field><Field label="Saldo inicial"><input name="qty" type="number" min="0" max="999999" step="1" required defaultValue="0"/></Field><Field label="Estoque mínimo"><input name="min" type="number" min="0" max="999999" step="1" required defaultValue="5"/></Field></div><Button type="submit"><Plus size={17}/> Cadastrar produto</Button><Notice>{addNotice}</Notice></form></Panel></div><Panel title="Histórico de movimentações"><div className="table-wrap" id="stock-logs"><table><thead><tr><th>Produto</th><th>Tipo</th><th>Quantidade</th><th>Data</th></tr></thead><tbody>{logs.map(l=><tr key={l.id}><td>{l.item}</td><td><span className={'movement '+(l.type==='Entrada'?'positive':'negative')}>{l.type==='Entrada'?<ArrowDownToLine size={15}/>:<ArrowUpFromLine size={15}/>} {l.type}</span></td><td>{l.qty}</td><td>{l.date}</td></tr>)}</tbody></table>{!logs.length&&<Empty>Nenhuma movimentação registrada.</Empty>}</div></Panel></DemoShell>}
+import '../styles/marcas/stock.css';
+
+const exemplo=[['Parafuso M8','PRF-008',24,6,'Fixação'],['Luva nitrílica','LUV-021',3,8,'Segurança'],['Fita isolante','FIT-104',18,8,'Elétrica'],['Broca 6 mm','BRC-006',12,4,'Corte'],['Capacete','CAP-300',5,5,'Segurança'],['Cabo 2,5 mm','CAB-025',30,10,'Elétrica']]
+ .map(([name,sku,qty,min,category],i)=>({id:'k'+i,name,sku,qty,min,category}));
+// Listras do código de barras, sempre iguais para o mesmo código.
+const barras=t=>{let x=0;const r=[];for(let i=0;i<22;i++){const c=t.charCodeAt(i%t.length)*(i+3),w=1+c%3;r.push([x,w]);x+=w+1+c%2}return [r,x]};
+function Codigo({t}){const [r,w]=barras(t);return <svg className="st-cod" viewBox={'0 0 '+w+' 20'} preserveAspectRatio="none" aria-hidden="true">{r.map(([x,l])=><rect key={x} x={x} width={l} height="20"/>)}</svg>}
+
+export default function Stock(){
+ const [itens,setItens,limpar]=useStorage('stock-galpao',exemplo),[fita,setFita,limparFita]=useStorage('stock-fita',[]);
+ const [sel,setSel]=useState('k1'),[num,setNum]=useState(''),[msg,setMsg]=useState(''),[erro,setErro]=useState(false),[busca,setBusca]=useState(''),[soBaixo,setSoBaixo]=useState(false),[novo,setNovo]=useState(false),[avisoNovo,setAvisoNovo]=useState('');
+ const item=itens.find(i=>i.id===sel)||itens[0],baixos=itens.filter(i=>i.qty<=i.min).length;
+ const vis=itens.filter(i=>normalize(i.name+' '+i.sku+' '+i.category).includes(normalize(busca))&&(!soBaixo||i.qty<=i.min));
+ const bipar=id=>{setSel(id);setNum('');setMsg('');setErro(false);if(innerWidth<=980)requestAnimationFrame(()=>document.getElementById('coletor')?.scrollIntoView({behavior:'smooth',block:'center'}))};
+ const tecla=k=>{setMsg('');setErro(false);setNum(n=>k==='x'?n.slice(0,-1):(n+k).replace(/^0+/,'').slice(0,4))};
+ function mover(tipo){const r=applyMovement(itens,item.id,tipo,num);setErro(!r.ok);if(!r.ok){setMsg(num?r.error:'Digite a quantidade.');return}
+  setItens(r.items);setFita(l=>[{id:uid(),nome:item.name,tipo,n:Number(num),hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})},...l].slice(0,30));setMsg(tipo+' registrada');setNum('')}
+ function criar(e){e.preventDefault();const f=new FormData(e.currentTarget),name=String(f.get('nome')).trim(),sku=String(f.get('sku')).trim().toUpperCase();
+  if(!name||!sku)return;if(itens.some(i=>normalize(i.sku)===normalize(sku))){setAvisoNovo('Esse código já existe.');return}
+  const id=uid();setItens(l=>[...l,{id,name,sku,category:String(f.get('cat')).trim()||'Geral',qty:Number(f.get('qtd')),min:Number(f.get('min'))}]);setAvisoNovo('');setNovo(false);setSel(id)}
+ return <div className="marca stock"><DemoBar onReset={()=>{if(confirm('Reiniciar o galpão de exemplo?')){limpar();limparFita();setSel('k1');setNum('');setMsg('');setSoBaixo(false);setBusca('')}}}/>
+  <main>
+   <header><h1>NEXT<br/>STOCK</h1><p><b>{itens.reduce((a,i)=>a+i.qty,0)}</b> caixas</p><button aria-pressed={soBaixo} className={baixos?'alerta':''} onClick={()=>setSoBaixo(v=>!v)}><b>{baixos}</b> {soBaixo?'ver tudo':'para repor'}</button></header>
+   <div className="st-corpo">
+    <section className="st-galpao" aria-label="Prateleiras">
+     <div className="st-acoes"><input value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Nome, código ou setor" aria-label="Procurar produto"/><button onClick={()=>setNovo(v=>!v)} aria-expanded={novo}>{novo?'Fechar':'+ Produto'}</button></div>
+     {novo&&<form onSubmit={criar}><label>Nome<input name="nome" required maxLength={30} autoFocus/></label><label>Código<input name="sku" required maxLength={12}/></label><label>Setor<input name="cat" maxLength={20}/></label><label>Caixas<input name="qtd" type="number" min="0" max="9999" defaultValue="0" required/></label><label>Mínimo<input name="min" type="number" min="0" max="9999" defaultValue="5" required/></label><button>Etiquetar</button><p role="status">{avisoNovo}</p></form>}
+     <ul>{vis.map(i=>{const s=stockStatus(i),baixo=s!=='Normal';return <li key={i.id}><button className={(item?.id===i.id?'sel ':'')+(baixo?'baixo':'')} aria-pressed={item?.id===i.id} onClick={()=>bipar(i.id)}>
+      <span className="st-vao" aria-hidden="true">{Array.from({length:Math.min(i.qty,30)},(_,k)=><i key={k}/>)}{baixo&&<em>{s}</em>}</span>
+      <span className="st-etq"><span><b>{i.name}</b><small>{i.sku}, mín. {i.min}</small><Codigo t={i.sku}/></span><strong>{i.qty}</strong></span>
+     </button></li>})}</ul>
+     {!vis.length&&<p className="st-nada">Nada nesta prateleira.</p>}
+    </section>
+    <aside>
+     <div className="st-coletor" id="coletor">
+      <div className={'st-visor'+(erro?' erro':'')} role="status"><small>{item?.sku}</small><strong>{item?.name}</strong><p><span>saldo {item?.qty}</span><b>{num||'0'}</b></p><em>{msg||'Digite e escolha'}</em></div>
+      <div className="st-teclas">{['1','2','3','4','5','6','7','8','9'].map(k=><button key={k} onClick={()=>tecla(k)}>{k}</button>)}<button className="sai" onClick={()=>mover('Saída')}>Saída</button><button onClick={()=>tecla('0')}>0</button><button className="ent" onClick={()=>mover('Entrada')}>Entrada</button></div>
+      <button className="st-apaga" onClick={()=>tecla('x')}><Delete size={18}/> Apagar</button>
+     </div>
+     <div className="st-fita"><h2>Movimento</h2><ol>{fita.map(l=><li key={l.id}><span>{l.hora}</span><span>{l.nome}</span><b>{l.tipo==='Entrada'?'+':'−'}{l.n}</b></li>)}</ol>{!fita.length&&<p>Sem movimento ainda.</p>}</div>
+    </aside>
+   </div>
+  </main>
+ </div>;
+}

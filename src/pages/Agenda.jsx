@@ -1,14 +1,75 @@
 import React,{useState} from 'react';
-import {CalendarDays,Clock,Users,ListChecks,Plus,CalendarCheck,CalendarX,Search} from 'lucide-react';
-import {DemoShell,Panel,Stat,Field,Notice,Button,Empty,Status} from '../components/UI';
+import {Check,Plus,Search,X} from 'lucide-react';
+import DemoBar from '../components/DemoBar';
 import {useStorage} from '../utils/useStorage';
-import {uid,todayISO,dateLabel,isSlotTaken,normalize} from '../utils/domain';
-const today=todayISO();
-const seed=[{id:'a1',client:'Empresa Alfa',service:'Consultoria',staff:'Equipe A',date:today,time:'09:00',status:'Confirmado'},{id:'a2',client:'Comércio Beta',service:'Reunião comercial',staff:'Equipe B',date:today,time:'10:00',status:'Pendente'}];
-const times=['08:00','09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];
-export default function Agenda({project}){const [bookings,setBookings,reset]=useStorage('agenda-v1',seed);const [date,setDate]=useState(today),[staff,setStaff]=useState('Equipe A'),[time,setTime]=useState(''),[filter,setFilter]=useState('Todos'),[query,setQuery]=useState(''),[notice,setNotice]=useState(null);
- const visible=bookings.filter(b=>(filter==='Todos'||b.status===filter)&&normalize(b.client+' '+b.service+' '+b.staff).includes(normalize(query))).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
- function book(e){e.preventDefault();const form=new FormData(e.currentTarget);if(!String(form.get('client')).trim()||!time||isSlotTaken(bookings,date,time,staff)){setNotice({text:'Informe o cliente e selecione um horário disponível.',tone:'error'});return}setBookings(rows=>[...rows,{id:uid(),client:form.get('client').trim(),service:form.get('service'),staff,date,time,status:'Confirmado'}]);setNotice({text:'Agendamento criado na demonstração.',tone:'success'});setTime('');e.currentTarget.reset()}
- function change(id,status){setBookings(list=>list.map(b=>b.id===id?{...b,status}:b));setNotice({text:'Status do atendimento atualizado.',tone:'success'})}
- const resetAll=()=>{if(confirm('Reiniciar os agendamentos fictícios?')){reset();setTime('');setNotice(null)}};
- return <DemoShell project={project} icon={CalendarDays} title="Agenda de atendimentos" onReset={resetAll} nav={[{label:'Visão geral',target:'agenda-metrics',icon:CalendarDays},{label:'Novo agendamento',target:'agenda-create',icon:Plus},{label:'Atendimentos',target:'agenda-table',icon:ListChecks}]}><div className="stats-grid" id="agenda-metrics"><Stat label="Atendimentos hoje" value={bookings.filter(b=>b.date===today&&b.status!=='Cancelado').length} icon={CalendarDays}/><Stat label="Confirmados" value={bookings.filter(b=>b.status==='Confirmado').length} icon={CalendarCheck}/><Stat label="Pendentes" value={bookings.filter(b=>b.status==='Pendente').length} icon={Clock}/><Stat label="Cancelados" value={bookings.filter(b=>b.status==='Cancelado').length} icon={CalendarX}/></div><div className="workspace-columns"><Panel title="Novo agendamento" subtitle="Escolha o serviço, responsável, data e horário." className="anchor-panel" ><form id="agenda-create" onSubmit={book}><div className="form-grid"><Field label="Cliente / empresa"><input name="client" required placeholder="Nome do cliente" maxLength={80}/></Field><Field label="Tipo de atendimento"><select name="service"><option>Reunião comercial</option><option>Consultoria</option><option>Atendimento técnico</option><option>Apresentação de proposta</option></select></Field><Field label="Responsável"><select value={staff} onChange={e=>{setStaff(e.target.value);setTime('')}}><option>Equipe A</option><option>Equipe B</option><option>Equipe C</option></select></Field><Field label="Data"><input type="date" value={date} min={today} onChange={e=>{setDate(e.target.value);setTime('')}} required/></Field></div><label className="field-label">Horários disponíveis</label><div className="time-grid">{times.map(t=><button type="button" key={t} disabled={!date||isSlotTaken(bookings,date,t,staff)} className={time===t?'active':''} aria-pressed={time===t} onClick={()=>setTime(t)}>{t}</button>)}</div><Button type="submit"><Plus size={18}/> Agendar atendimento</Button><Notice tone={notice?.tone}>{notice?.text}</Notice></form></Panel><Panel title="Agenda do dia" subtitle={dateLabel(date)}><div className="timeline">{times.map(t=>{const records=bookings.filter(b=>b.date===date&&b.time===t&&b.status!=='Cancelado');return <div key={t} className="timeline-row"><time>{t}</time><div>{records.length?records.map(b=><div className="timeline-event" key={b.id}><strong>{b.client}</strong><small>{b.service} · {b.staff}</small></div>):<span className="slot-free">Disponível</span>}</div></div>})}</div></Panel></div><Panel title="Atendimentos" subtitle="Confirme ou cancele os registros de exemplo." actions={<span className="count-chip">{visible.length} registros</span>}><div id="agenda-table" className="toolbar"><div className="search"><Search size={17}/><input aria-label="Buscar atendimento" placeholder="Buscar cliente ou serviço" value={query} onChange={e=>setQuery(e.target.value)}/></div><select aria-label="Filtrar situação" value={filter} onChange={e=>setFilter(e.target.value)}>{['Todos','Confirmado','Pendente','Cancelado'].map(v=><option key={v}>{v}</option>)}</select></div><div className="table-wrap"><table><thead><tr><th>Cliente</th><th>Serviço</th><th>Data</th><th>Responsável</th><th>Situação</th><th>Ações</th></tr></thead><tbody>{visible.map(b=><tr key={b.id}><td><strong>{b.client}</strong></td><td>{b.service}</td><td>{dateLabel(b.date)}<small className="table-muted">{b.time}</small></td><td>{b.staff}</td><td><Status>{b.status}</Status></td><td><div className="row-actions">{b.status==='Pendente'&&<button onClick={()=>change(b.id,'Confirmado')} className="small-button">Confirmar</button>}{b.status!=='Cancelado'&&<button className="small-button danger" onClick={()=>change(b.id,'Cancelado')}>Cancelar</button>}</div></td></tr>)}</tbody></table>{!visible.length&&<Empty>Nenhum atendimento encontrado.</Empty>}</div></Panel></DemoShell>}
+import {uid,todayISO,isSlotTaken,normalize} from '../utils/domain';
+import '../styles/marcas/agenda.css';
+
+const hoje=todayISO();
+const dia=n=>{const d=new Date(hoje+'T12:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const nomeDia=(iso,op)=>new Date(iso+'T12:00').toLocaleDateString('pt-BR',op);
+const dias=[0,1,2,3,4,5,6].map(dia);
+const equipe=['Bia','Caio','Lia'];
+const servicos=['Corte','Coloração','Escova','Unhas'];
+const horas=['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'];
+const exemplo=[
+ ['Marina',0,'09:00','Bia','Corte','Confirmado'],['Joana',0,'10:00','Lia','Unhas','Pendente'],['Rafael',0,'11:00','Caio','Corte','Confirmado'],
+ ['Tereza',0,'14:00','Bia','Coloração','Confirmado'],['Duda',0,'15:00','Lia','Escova','Confirmado'],['Igor',0,'16:00','Caio','Corte','Pendente'],
+ ['Paula',1,'10:00','Bia','Escova','Confirmado'],['Nina',1,'13:00','Lia','Unhas','Confirmado'],['Otávio',2,'09:00','Caio','Corte','Pendente'],['Sofia',3,'15:00','Bia','Coloração','Confirmado'],
+].map(([client,d,time,staff,service,status],i)=>({id:'e'+i,client,date:dia(d),time,staff,service,status}));
+
+export default function Agenda(){
+ const [lista,setLista,limpar]=useStorage('agenda-estudio',exemplo);
+ const [data,setData]=useState(hoje),[vaga,setVaga]=useState(null),[ficha,setFicha]=useState(null),[busca,setBusca]=useState(''),[aviso,setAviso]=useState('');
+ const ativos=lista.filter(b=>b.status!=='Cancelado'),doDia=ativos.filter(b=>b.date===data),aberta=ativos.find(b=>b.id===ficha);
+ const q=normalize(busca);
+ const lateral=ativos.filter(b=>b.date>=hoje&&(q?normalize(b.client+' '+b.service+' '+b.staff).includes(q):b.status==='Pendente')).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ const mostrar=()=>{if(innerWidth<=900)requestAnimationFrame(()=>document.getElementById('ag-lado')?.scrollIntoView({behavior:'smooth',block:'start'}))};
+ const abrir=b=>{setData(b.date);setFicha(b.id);setVaga(null);setAviso('');mostrar()};
+ const mudar=(id,status)=>{setLista(l=>l.map(b=>b.id===id?{...b,status}:b));setAviso(status==='Cancelado'?'Horário liberado.':'Presença confirmada.');if(status==='Cancelado')setFicha(null)};
+ function marcar(e){
+  e.preventDefault();const f=new FormData(e.currentTarget),client=String(f.get('cliente')).trim();
+  if(!client||isSlotTaken(lista,data,vaga.time,vaga.staff))return;
+  const b={id:uid(),client,service:f.get('servico'),staff:vaga.staff,date:data,time:vaga.time,status:'Confirmado'};
+  setLista(l=>[...l,b]);setVaga(null);setFicha(b.id);setAviso('Prontinho, está marcado!');
+ }
+ const reiniciar=()=>{if(confirm('Reiniciar a agenda de exemplo?')){limpar();setVaga(null);setFicha(null);setBusca('');setAviso('');setData(hoje)}};
+ return <div className="marca agenda"><DemoBar onReset={reiniciar}/>
+  <main>
+   <header><span className="ag-logo">agenda<i/></span><h1>{data===hoje?'Hoje':nomeDia(data,{weekday:'long'})}<small>{nomeDia(data,{day:'numeric',month:'long'})}, {doDia.length===1?'1 cliente':doDia.length+' clientes'}</small></h1></header>
+   <div className="ag-dias" role="group" aria-label="Escolher o dia">{dias.map(d=>{const n=ativos.filter(b=>b.date===d).length;return <button key={d} aria-pressed={data===d} aria-label={nomeDia(d,{weekday:'long',day:'numeric',month:'long'})+', '+n+' marcados'} onClick={()=>{setData(d);setVaga(null);setFicha(null)}}><span>{nomeDia(d,{weekday:'short'}).replace('.','')}</span><b>{nomeDia(d,{day:'numeric'})}</b><em>{Array.from({length:Math.min(n,6)},(_,i)=><i key={i}/>)}</em></button>})}</div>
+   <div className="ag-corpo">
+    <section className="ag-quadro" aria-label="Horários do dia">
+     <span/>{equipe.map((p,i)=><h2 key={p} className={'p'+i}><i>{p[0]}</i>{p}</h2>)}
+     {horas.map(h=><React.Fragment key={h}><time>{h.slice(0,2)}h</time>{equipe.map((p,i)=>{
+      const b=doDia.find(x=>x.time===h&&x.staff===p);
+      if(b)return <button key={p} className={'ag-item p'+i+(b.status==='Pendente'?' pendente':'')+(ficha===b.id?' sel':'')} onClick={()=>abrir(b)}><b>{b.client}</b><span>{b.service}</span></button>;
+      const sel=vaga?.time===h&&vaga.staff===p;
+      return <button key={p} className={'ag-vaga'+(sel?' sel':'')} aria-label={'Marcar às '+h+' com '+p} onClick={()=>{setVaga({time:h,staff:p});setFicha(null);setAviso('');mostrar()}}><Plus size={20}/></button>;
+     })}</React.Fragment>)}
+    </section>
+    <aside id="ag-lado">
+     {vaga?<form onSubmit={marcar} key={vaga.time+vaga.staff}>
+      <button type="button" className="ag-x" aria-label="Fechar" onClick={()=>setVaga(null)}><X/></button>
+      <h2>{vaga.time.slice(0,2)}h com {vaga.staff}</h2>
+      <label>Quem vem?<input name="cliente" required maxLength={40} placeholder="Nome do cliente" autoFocus/></label>
+      <fieldset><legend>O que vai fazer?</legend>{servicos.map((s,i)=><label key={s}><input type="radio" name="servico" value={s} defaultChecked={!i}/><span>{s}</span></label>)}</fieldset>
+      <button className="ag-ok">Marcar horário</button>
+     </form>:aberta?<div>
+      <button className="ag-x" aria-label="Fechar" onClick={()=>setFicha(null)}><X/></button>
+      <h2>{aberta.client}</h2>
+      <p className="ag-grande">{aberta.service} com {aberta.staff}<br/>{nomeDia(aberta.date,{weekday:'long',day:'numeric'})}, às {aberta.time.slice(0,2)}h</p>
+      {aberta.status==='Pendente'?<button className="ag-ok" onClick={()=>mudar(aberta.id,'Confirmado')}>Confirmar presença</button>:<p className="ag-certo"><Check size={20}/> Presença confirmada</p>}
+      <button className="ag-liberar" onClick={()=>mudar(aberta.id,'Cancelado')}>Cancelar e liberar o horário</button>
+     </div>:<div>
+      <h2>{q?'Encontrados':'Falta confirmar'}</h2>
+      <label className="ag-busca"><Search size={19}/><input value={busca} onChange={e=>setBusca(e.target.value)} placeholder="Procurar cliente" aria-label="Procurar cliente"/></label>
+      <ul>{lateral.map(b=><li key={b.id}><button onClick={()=>abrir(b)}><b>{b.client}</b><span>{b.date===hoje?'hoje':nomeDia(b.date,{weekday:'long'})}, {b.time.slice(0,2)}h, {b.service.toLowerCase()}</span></button>{b.status==='Pendente'&&<button className="ag-conf" aria-label={'Confirmar '+b.client} onClick={()=>mudar(b.id,'Confirmado')}><Check size={22}/></button>}</li>)}</ul>
+      {!lateral.length&&<p className="ag-grande">{q?'Ninguém com esse nome.':'Todo mundo confirmado!'}</p>}
+     </div>}
+     <p role="status" className="ag-aviso">{aviso}</p>
+    </aside>
+   </div>
+  </main>
+ </div>;
+}

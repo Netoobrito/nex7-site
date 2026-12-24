@@ -1,10 +1,44 @@
-import React,{useState,useRef,useEffect} from 'react';
-import {Bot,Send,MessageSquare,BookOpen,Ticket,Plus,ShieldCheck,Headphones,FileText,Users} from 'lucide-react';
-import {DemoShell,Panel,Field,Button,Notice,Status,Empty} from '../components/UI';
+import React,{useEffect,useRef,useState} from 'react';
+import {ArrowUp,X} from 'lucide-react';
+import DemoBar from '../components/DemoBar';
 import {useStorage} from '../utils/useStorage';
 import {uid,replyAgent} from '../utils/domain';
-const initial=[{id:'welcome',role:'bot',text:'Olá! Sou o Next Assist, seu assistente corporativo demonstrativo. Posso orientar sobre acesso, RH, compras e suporte de TI. Como posso ajudar?'}];
-const topics=[{icon:ShieldCheck,title:'Acesso e segurança',prompt:'Como recuperar meu acesso?'},{icon:Users,title:'Recursos humanos',prompt:'Como solicitar férias?'},{icon:FileText,title:'Compras e financeiro',prompt:'Como solicitar uma compra?'},{icon:Headphones,title:'Suporte técnico',prompt:'Como abrir um chamado de TI?'}];
-export default function Assist({project}){const [messages,setMessages]=useState(initial),[input,setInput]=useState(''),[tickets,setTickets,resetTickets]=useStorage('assist-tickets-v1',[]),[notice,setNotice]=useState('');const chatRef=useRef(null);useEffect(()=>{if(chatRef.current)chatRef.current.scrollTop=chatRef.current.scrollHeight},[messages]);function send(text){const cleaned=text.trim();if(!cleaned)return;const reply=replyAgent(cleaned);setMessages(m=>[...m,{id:uid(),role:'user',text:cleaned},{id:uid(),role:'bot',...reply}]);setInput('')}
- function createTicket(e){e.preventDefault();const f=new FormData(e.currentTarget);const id='N7-'+String(Date.now()).slice(-6);setTickets(t=>[{id,subject:f.get('subject').trim(),area:f.get('area'),priority:f.get('priority'),status:'Pendente'},...t]);setNotice('Chamado simulado '+id+' criado. Nenhuma equipe real foi notificada.');e.currentTarget.reset()}
- return <DemoShell project={project} icon={Bot} title="Assistente corporativo" onReset={()=>{if(confirm('Reiniciar conversa e chamados fictícios?')){setMessages(initial);resetTickets();setNotice('')}}} nav={[{label:'Chat',target:'agent-chat',icon:MessageSquare},{label:'Base de conhecimento',target:'agent-kb',icon:BookOpen},{label:'Chamados',target:'agent-tickets',icon:Ticket}]}><div className="agent-layout"><Panel title="Next Assist" subtitle="Respostas por regras locais com fontes fictícias." actions={<Button variant="outline" onClick={()=>setMessages(initial)}><Plus size={16}/> Novo chat</Button>} className="agent-panel"><div className="chat-log" id="agent-chat" ref={chatRef} role="log" aria-live="polite">{messages.map(m=><div key={m.id} className={'chat-line '+m.role}><span className="chat-avatar">{m.role==='bot'?<Bot size={19}/>:<Users size={17}/>}</span><div><span className="chat-name">{m.role==='bot'?'Next Assist':'Você'}</span><div className="chat-bubble">{m.text}{m.source&&<small className="chat-source"><BookOpen size={12}/> {m.source}</small>}</div></div></div>)}</div><div className="quick-actions">{topics.map(t=><button key={t.title} onClick={()=>send(t.prompt)}>{t.title}</button>)}</div><form className="chat-composer" onSubmit={e=>{e.preventDefault();send(input)}}><input aria-label="Mensagem" value={input} onChange={e=>setInput(e.target.value)} placeholder="Digite uma pergunta fictícia..." maxLength={500}/><Button aria-label="Enviar mensagem" disabled={!input.trim()} type="submit"><Send size={18}/></Button></form><p className="help-text">Simulação local. Nenhum modelo de IA ou base corporativa real está conectado.</p></Panel><Panel title="Base de conhecimento" subtitle="Assuntos disponíveis no protótipo." ><div className="topic-list" id="agent-kb">{topics.map(({icon:I,title,prompt})=><button key={title} onClick={()=>send(prompt)}><span><I size={21}/></span><div><strong>{title}</strong><small>Consultar orientação</small></div></button>)}</div><Notice>Em produção, o conteúdo poderia vir de documentos, SharePoint ou outras fontes autorizadas.</Notice></Panel></div><Panel title="Abrir chamado" subtitle="Simule o encaminhamento de uma demanda que exige ação humana."><form id="agent-tickets" onSubmit={createTicket}><div className="form-grid three"><Field label="Assunto"><input name="subject" placeholder="Ex.: Erro de acesso" required maxLength={120}/></Field><Field label="Setor"><select name="area"><option>TI</option><option>RH</option><option>Financeiro</option><option>Compras</option></select></Field><Field label="Prioridade"><select name="priority"><option>Normal</option><option>Alta</option><option>Baixa</option></select></Field></div><Button type="submit"><Ticket size={17}/> Criar chamado simulado</Button><Notice tone="success">{notice}</Notice></form><div className="table-wrap mt"><table><thead><tr><th>Protocolo</th><th>Assunto</th><th>Setor</th><th>Prioridade</th><th>Status</th></tr></thead><tbody>{tickets.map(t=><tr key={t.id}><td><strong>{t.id}</strong></td><td>{t.subject}</td><td>{t.area}</td><td>{t.priority}</td><td><button className="status-button" onClick={()=>setTickets(list=>list.map(x=>x.id===t.id?{...x,status:x.status==='Pendente'?'Resolvido':'Pendente'}:x))} title="Alternar status"><Status>{t.status}</Status></button></td></tr>)}</tbody></table>{!tickets.length&&<Empty>Nenhum chamado de exemplo.</Empty>}</div></Panel></DemoShell>}
+import '../styles/marcas/assist.css';
+
+const temas=[['Perdi meu acesso','Como recuperar meu acesso?'],['Quero tirar férias','Como solicitar férias?'],['Preciso comprar algo','Como solicitar uma compra?'],['Meu computador travou','Meu computador deu erro, como abrir um chamado?']];
+const setores=['TI','RH','Financeiro','Compras'];
+
+export default function Assist(){
+ const [conversa,setConversa]=useState([]),[texto,setTexto]=useState(''),[pensando,setPensando]=useState(false);
+ const [chamados,setChamados,limpar]=useStorage('assist-chamados',[]),[painel,setPainel]=useState(false),[aviso,setAviso]=useState('');
+ const espera=useRef(0),fim=useRef(null);
+ useEffect(()=>()=>clearTimeout(espera.current),[]);
+ useEffect(()=>{if(conversa.length)fim.current?.scrollIntoView({behavior:'smooth',block:'end'})},[conversa,pensando]);
+ useEffect(()=>{if(!painel)return;const f=e=>{if(e.key==='Escape')setPainel(false)};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[painel]);
+ function perguntar(p){p=p.trim();if(!p||pensando)return;setTexto('');setPensando(true);setConversa(c=>[...c,{id:uid(),p}]);
+  espera.current=setTimeout(()=>{setConversa(c=>c.map((x,i)=>i===c.length-1?{...x,r:replyAgent(p)}:x));setPensando(false)},1100)}
+ function abrir(e){e.preventDefault();const f=new FormData(e.currentTarget),id='N7-'+String(Date.now()).slice(-5);setChamados(l=>[{id,assunto:String(f.get('assunto')).trim(),setor:f.get('setor'),ok:false},...l]);setAviso('Chamado '+id+' aberto. É só um exemplo, ninguém foi avisado.');e.currentTarget.reset()}
+ const zerar=()=>{clearTimeout(espera.current);setConversa([]);setPensando(false);setTexto('')};
+ const abertos=chamados.filter(c=>!c.ok).length;
+ return <div className={'marca assist'+(conversa.length?' falando':'')}>
+  <div className="as-luz" aria-hidden="true"><i/><i/><i/></div>
+  <DemoBar onReset={()=>{if(confirm('Reiniciar a conversa e os chamados de exemplo?')){zerar();limpar();setAviso('')}}}/>
+  <header><button onClick={zerar} aria-label="Começar uma conversa nova">next assist</button><button onClick={()=>{setPainel(true);setAviso('')}}>Chamados{abertos>0&&<b>{abertos}</b>}</button></header>
+  <main>
+   <div className={'as-orbe'+(pensando?' pensando':'')} aria-hidden="true"><i/><i/><i/></div>
+   {!conversa.length&&<h1>Oi. O que está te atrapalhando hoje?</h1>}
+   <div className="as-conversa" role="log" aria-live="polite">{conversa.map(({id,p,r})=><article key={id}><h2>{p}</h2>{r?<><p>{r.text.split(' ').map((w,i)=><span key={i} style={{'--i':i}}>{w} </span>)}</p><footer><span>{r.source}</span><button onClick={()=>{setPainel(true);setAviso('')}}>Não resolveu, abrir chamado</button></footer></>:<p className="as-pensa">Procurando na base...</p>}</article>)}<div ref={fim}/></div>
+  </main>
+  <div className="as-base">
+   <div className="as-temas">{temas.map(([n,p])=><button key={n} onClick={()=>perguntar(p)} disabled={pensando}>{n}</button>)}</div>
+   <form onSubmit={e=>{e.preventDefault();perguntar(texto)}}><input value={texto} onChange={e=>setTexto(e.target.value)} placeholder="Escreva do seu jeito" aria-label="Sua pergunta" maxLength={300}/><button aria-label="Perguntar" disabled={!texto.trim()||pensando}><ArrowUp size={24}/></button></form>
+   <small>Exemplo com respostas prontas. Nenhuma IA real está conectada.</small>
+  </div>
+  {painel&&<div className="as-fundo" onClick={e=>{if(e.target===e.currentTarget)setPainel(false)}}><aside role="dialog" aria-modal="true" aria-label="Chamados">
+   <button className="as-x" aria-label="Fechar" onClick={()=>setPainel(false)}><X/></button>
+   <h2>Pedir ajuda a uma pessoa</h2>
+   <form onSubmit={abrir}><input name="assunto" aria-label="Assunto" placeholder="O que aconteceu?" required maxLength={90} autoFocus/><fieldset><legend>Para qual setor?</legend>{setores.map((s,i)=><label key={s}><input type="radio" name="setor" value={s} defaultChecked={!i}/><span>{s}</span></label>)}</fieldset><button>Abrir chamado</button><p role="status">{aviso}</p></form>
+   <ul>{chamados.map(c=><li key={c.id}><button aria-pressed={c.ok} aria-label={(c.ok?'Reabrir ':'Marcar como resolvido: ')+c.assunto} onClick={()=>setChamados(l=>l.map(x=>x.id===c.id?{...x,ok:!x.ok}:x))}><i/><span>{c.assunto}<small>{c.id}, {c.setor}, {c.ok?'resolvido':'em aberto'}</small></span></button></li>)}</ul>
+  </aside></div>}
+ </div>;
+}

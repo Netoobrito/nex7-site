@@ -1,0 +1,36 @@
+/* Next Stock: galpão, prateleira e coletor */
+.stock{--bg:#c9cac4;--text:#161714;--muted:#4b4d46;--am:#ffc800;--barra:#161714;--foco:#161714;font-family:JetBrains,Consolas,monospace;font-size:15px;color-scheme:light}
+.stock header{display:flex;align-items:end;gap:40px;padding:22px max(24px,calc(50vw - 660px)) 38px;background:linear-gradient(var(--am),var(--am)) 0 0/100% calc(100% - 18px) no-repeat,repeating-linear-gradient(-45deg,#161714 0 18px,var(--am) 18px 36px)}
+.stock h1{font:400 clamp(54px,7.4vw,104px)/.8 'Saira Stencil',Impact,sans-serif;margin-right:auto}
+.stock header p,.stock header button{color:var(--text);font-weight:600;text-align:left}.stock header b{display:block;font:400 58px/.95 'Saira Stencil',sans-serif}
+.stock header button{padding:8px 18px 10px;border:3px solid #161714}.stock header button.alerta,.stock header button[aria-pressed=true]{background:#161714;color:var(--am)}
+.st-corpo{max-width:1320px;margin:auto;padding:26px 0 60px;display:grid;grid-template-columns:1fr 320px;gap:30px;align-items:start}
+@media(max-width:1368px){.st-corpo{padding-inline:24px}}
+.st-acoes{display:flex;gap:10px;margin-bottom:20px}.stock input{border:3px solid #161714;border-radius:0;background:#fff;color:#161714;font-size:16px;font-weight:500}
+.st-acoes button{flex:none}.st-acoes button,.stock form button{padding:0 20px;min-height:50px;background:#161714;color:#fff;font-weight:700;white-space:nowrap}
+.stock form{display:grid;grid-template-columns:2fr 1.2fr 1.2fr .8fr .8fr auto;gap:10px;align-items:end;padding:16px;margin-bottom:20px;background:#fff;border:3px dashed #161714}.stock form label{font-weight:600;font-size:14px}.stock form p{grid-column:1/-1;color:#b3200b;font-weight:700}.stock form p:empty{display:none}
+.st-galpao ul{display:grid;grid-template-columns:repeat(3,1fr);row-gap:26px;padding:0 14px;position:relative;background:linear-gradient(#1c4f9c,#1c4f9c) 0 0/14px 100% no-repeat,linear-gradient(#1c4f9c,#1c4f9c) 100% 0/14px 100% no-repeat}
+.st-galpao li button{display:flex;flex-direction:column;width:100%;height:100%;text-align:left;padding:0}
+.st-vao{position:relative;flex:none;height:172px;padding:0 12px;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:3px;background:linear-gradient(#a9aaa3,#b9bab3)}
+.st-vao i{width:calc((100% - 15px)/6);height:28px;background:linear-gradient(90deg,transparent 42%,#e9cf9f 42% 58%,transparent 58%),linear-gradient(#c8904d,#b57b39);box-shadow:inset 0 -3px #8f5c25;animation:st-cai .3s backwards}
+@keyframes st-cai{from{transform:translateY(-60px);opacity:0}}
+.st-vao em{position:absolute;top:12px;left:12px;padding:3px 10px;background:#d7260f;color:#fff;font-style:normal;font-weight:700;font-size:14px}
+.st-etq{flex:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#fff;border:solid #ff7a1a;border-width:9px 0;min-height:104px}
+.st-etq b,.st-etq small{display:block}.st-etq b{font-size:15px;font-weight:700;line-height:1.2}.st-etq small{font-size:13px;color:var(--muted);margin:2px 0 6px}.st-etq strong{font:400 46px/1 'Saira Stencil',sans-serif}
+.st-cod{width:110px;max-width:100%;height:15px;display:block}
+.st-galpao .baixo .st-etq strong{color:#d7260f}.st-galpao .sel .st-etq{background:var(--am)}.st-galpao li button:hover .st-etq{background:#fff1b0}.st-galpao li button.sel:hover .st-etq{background:var(--am)}
+.st-nada{padding:40px 0;color:var(--text);font-weight:600}
+.stock aside{position:sticky;top:16px}
+.st-coletor{position:relative;z-index:1;padding:20px 20px 12px;border-radius:26px 26px 36px 36px;background:#22241f;border:solid var(--am);border-width:8px 8px 14px;color:#fff;box-shadow:0 14px 24px #0005}
+.st-visor{padding:14px;background:#b9d6a4;color:#14210c;border-radius:6px;min-height:154px;display:flex;flex-direction:column}
+.st-visor small{font-size:14px}.st-visor strong{font-size:18px;line-height:1.2}.st-visor p{display:flex;justify-content:space-between;align-items:end;color:inherit;margin-top:auto}.st-visor b{font-size:46px;line-height:1;font-weight:700}.st-visor em{font-style:normal;font-size:14px;margin-top:4px;font-weight:600}.st-visor.erro{background:#ff9d86}
+.st-teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.st-teclas button{height:48px;border-radius:10px;background:#474a42;color:#fff;font-weight:700;font-size:20px;box-shadow:0 4px #101110}.st-teclas button:active{transform:translateY(3px);box-shadow:0 1px #101110}
+.st-teclas .sai,.st-teclas .ent{font-size:14px}.st-teclas .sai{background:#d7260f}.st-teclas .ent{background:#197a3b}
+.st-apaga{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:8px;color:#fff!important;font-size:14px}
+.st-fita{margin:-14px 22px 0;padding:34px 18px 26px;background:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.st-fita h2{font-size:16px;margin-bottom:8px}.st-fita ol{max-height:190px;overflow:auto}.st-fita li{display:grid;grid-template-columns:46px 1fr auto;gap:8px;padding:5px 0;border-top:1px dashed #0005;font-size:13px}.st-fita p{font-size:14px}
+@media(max-width:980px){.st-corpo{grid-template-columns:1fr}.stock aside{position:static;max-width:360px;width:100%;margin:auto}.stock form{grid-template-columns:1fr 1fr}.stock form label:first-child,.stock form button{grid-column:1/-1}}
+@media(max-width:640px){
+ .stock header{gap:14px;padding-inline:16px;flex-wrap:wrap}.stock h1{width:100%;font-size:84px}.stock header b{font-size:44px}.stock header p{margin-right:auto}
+ .st-corpo{padding-inline:12px}.st-galpao ul{grid-template-columns:1fr 1fr;padding:0 8px;background-size:8px 100%}.st-vao{height:140px;padding:0 6px}.st-vao i{height:22px}.st-etq{padding:8px;min-height:112px}.st-etq b{font-size:14px}.st-etq strong{font-size:34px}
+}

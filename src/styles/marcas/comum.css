@@ -1,0 +1,14 @@
+/* O que todas as demonstrações dividem: só a barra de voltar. O resto é de cada marca. */
+.marca{min-height:100vh;background:var(--bg);color:var(--text);overflow-x:clip;font-size:16px}
+.marca *{min-width:0}
+.marca h1,.marca h2,.marca h3{letter-spacing:normal}
+.marca ul,.marca ol{list-style:none;margin:0;padding:0}
+.marca button{color:inherit}
+.marca :is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--foco,currentColor);outline-offset:3px}
+.demo-bar{position:relative;z-index:40;height:46px;padding:0 max(20px,calc(50vw - 620px));display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--barra,#000);color:var(--barra-texto,#fff);font-size:14px;font-weight:600}
+.demo-bar a,.demo-bar button{display:flex;align-items:center;gap:8px;height:44px;padding:0;color:inherit}
+.demo-bar a:hover,.demo-bar button:hover{text-decoration:underline}
+.demo-bar span{opacity:.8;font-weight:450}
+.demo-bar>div{display:flex;align-items:center;gap:20px}
+@media(max-width:560px){.demo-bar{font-size:13px}.demo-bar span{display:none}}
+@media(prefers-reduced-motion:reduce){.marca *,.marca *:before,.marca *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

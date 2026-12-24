@@ -1,0 +1,34 @@
+/* Next CRM: mesa de cartas, cada negócio é uma carta */
+.crm{--bg:#5b1024;--text:#fff4e4;--muted:#e8bfc0;--ouro:#f4bd4f;--marfim:#fff8ea;--tinta:#33060f;--barra:#33060f;--foco:#f4bd4f;font-family:Instrument,system-ui,sans-serif;color-scheme:dark;background:radial-gradient(ellipse 80% 60% at 50% 30%,#7d1a33,#5b1024 65%,#470a1a)}
+.crm main{max-width:1440px;margin:auto;padding:34px 28px 60px}
+.crm :is(h1,dd,.carta b,.casa h2){font-family:Abril,Georgia,serif;font-weight:400}
+.crm header{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.crm h1{font-size:clamp(46px,5.6vw,80px);line-height:.95}.crm header p{font-size:18px;margin-top:8px}
+.crm dl{display:flex;gap:44px;margin:0;text-align:right}.crm dt{color:var(--muted)}.crm dd{margin:0;font-size:clamp(32px,3.6vw,52px);line-height:1;white-space:nowrap}.crm .ouro dd{color:var(--ouro);animation:crm-ganho .6s}@keyframes crm-ganho{40%{transform:scale(1.12)}}
+.crm-barra{display:flex;align-items:center;gap:18px;margin:26px 0 20px}
+.crm-barra label{display:flex;align-items:center;gap:9px;width:300px;border-bottom:1px solid #ffffff66}.crm-barra input{border:0;border-radius:0;background:none;padding:11px 0;font-size:16px;color:#fff}.crm-barra ::placeholder{color:var(--muted);opacity:1}
+.crm-barra p{flex:1;color:var(--ouro);font-weight:600}
+.crm-barra button,.crm form button{display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:7px;background:var(--ouro);color:var(--tinta);font-weight:700;white-space:nowrap}
+.crm form{display:grid;grid-template-columns:2fr 1.3fr 1fr auto;gap:16px;align-items:end;padding:20px;margin-bottom:20px;border-radius:12px;background:var(--marfim);color:var(--tinta)}
+.crm form label{font-weight:600;font-size:15px}.crm form input{margin-top:5px;background:#fff;color:var(--tinta);border-color:#33060f55;border-radius:6px;font-size:16px;color-scheme:light}
+.crm-mesa{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:stretch}
+.casa{position:relative;min-height:500px;padding:16px 14px;border:2px solid #ffffff30;border-radius:18px;transition:background .2s,border-color .2s}
+.casa.alvo{background:#ffffff1c;border-color:var(--ouro)}.casa.c3{border-color:var(--ouro)}.casa.c3 h2{color:var(--ouro)}.casa.c4{border-style:dashed}
+.casa h2{display:flex;justify-content:space-between;font-size:24px;line-height:1.1;margin-bottom:14px}
+.casa-vazia{position:absolute;inset:60px 0 0;display:grid;place-items:center;color:#ffffff80}
+.carta{position:relative;min-height:184px;padding:14px 16px 8px;border-radius:12px;background:var(--marfim);color:var(--tinta);box-shadow:0 2px 0 #d9c7a6,0 8px 18px #22020a80;cursor:grab;display:flex;flex-direction:column;transition:transform .25s,margin .25s,opacity .25s;animation:crm-cai .4s cubic-bezier(.2,1.3,.4,1)}
+@keyframes crm-cai{from{transform:translateY(-34px) rotate(-7deg);opacity:0}}
+.carta+.carta{margin-top:-52px}.carta:nth-child(odd){transform:rotate(-1.1deg)}.carta:nth-child(even){transform:rotate(1deg)}
+.casa li:is(:hover,:focus-within){transform:translateY(-6px);z-index:2}.casa li:is(:hover,:focus-within)+li{margin-top:12px}.carta:last-child{z-index:1}
+.carta.leva{opacity:.4}.carta.some{opacity:.22}
+.carta b{font-size:38px;line-height:1;color:#a3142f}.c3 .carta b{color:#a06a00}.c4 .carta{filter:grayscale(.8);opacity:.75}
+.carta h3{font-size:18px;line-height:1.15;font-weight:700;margin-top:6px;overflow-wrap:anywhere}.carta p{color:#6d3a41;font-size:14px;line-height:1.35;margin-top:3px}
+.carta div{display:flex;justify-content:space-between;margin:auto -8px 0}.carta button{width:44px;height:40px;display:grid;place-items:center;border-radius:8px;color:var(--tinta)}.carta button:hover:not(:disabled){background:#33060f18}.carta button:disabled{opacity:.2}
+@media(max-width:1100px){.crm-mesa{grid-template-columns:repeat(5,250px);overflow-x:auto;scroll-snap-type:x proximity;margin:0 -28px;padding:8px 28px 20px;scroll-padding:28px}.casa{scroll-snap-align:start}}
+@media(max-width:700px){
+ .crm main{padding:24px 18px 40px}.crm dl{width:100%;justify-content:space-between;text-align:left;gap:16px}
+ .crm-barra{flex-wrap:wrap;gap:12px}.crm-barra label{flex:1;width:auto}.crm-barra p{order:3;flex:none;width:100%;min-height:24px}
+ .crm form{grid-template-columns:1fr 1fr}.crm form label:first-child,.crm form button{grid-column:1/-1;justify-content:center}
+ .crm-mesa{margin:0 -18px;padding:8px 18px 20px;scroll-padding:18px;gap:12px}
+}
+@media(hover:none){.carta+.carta{margin-top:12px}}
