@@ -1,0 +1,1 @@
+import{r as a}from"./index-DznYgFjg.js";function n(e,t){const[r,s]=a.useState(()=>{try{const o=localStorage.getItem("nex7-demo-"+e);return o===null?t:JSON.parse(o)}catch{return t}});return a.useEffect(()=>{try{localStorage.setItem("nex7-demo-"+e,JSON.stringify(r))}catch{}},[e,r]),[r,s,()=>s(t)]}export{n as u};

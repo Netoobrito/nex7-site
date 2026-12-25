@@ -1,0 +1,1 @@
+import{j as s,A as e,T as i}from"./index-DznYgFjg.js";function o({onReset:r}){return s.jsxs("div",{className:"demo-bar",children:[s.jsxs("a",{href:"#projetos",children:[s.jsx(e,{size:16})," Voltar para a NEX7"]}),s.jsxs("div",{children:[r&&s.jsx("button",{onClick:r,children:"Reiniciar"}),s.jsx("span",{children:"Dados fictícios"}),s.jsx(i,{})]})]})}export{o as D};
