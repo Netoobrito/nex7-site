@@ -1,5 +1,6 @@
 // Edite os contatos oficiais antes da publicação.
-export const company = {name:'NEX7', email:'', whatsapp:''};
+export const company = {name:'NEX7', email:'', whatsapp:'5587998027129', whatsappVisivel:'(87) 99802-7129'};
+export const whatsappLink = texto => 'https://wa.me/'+company.whatsapp+'?text='+encodeURIComponent(texto);
 export const services = [
  {icon:'Globe',title:'Sites e Landing Pages',description:'Sua marca online, gerando contatos.'},
  {icon:'LayoutDashboard',title:'Sistemas web',description:'Clientes, estoque e agenda em um só lugar.'},

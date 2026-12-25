@@ -131,3 +131,17 @@
  .trilho7-sete{grid-row:3;width:150px;align-self:end}.trilho7-setas{grid-row:3}
  .trilho7-lista .service-visual{height:230px}.trilho7-lista .service-body{padding:22px 22px 30px}.trilho7-lista .service-body p{font-size:16px}
 }
+
+/* WhatsApp: botão fixo com o corte da marca */
+.zap{position:fixed;right:max(24px,env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;height:60px;padding:0 17px 0 16px;background:var(--zap);color:#fff;--zap:#0040fc;clip-path:polygon(14px 0,100% 0,100% calc(100% - 13px),calc(100% - 14px) 100%,0 100%,0 13px);transition:background .25s,opacity .3s,transform .5s cubic-bezier(.2,.7,.2,1),visibility .3s;animation:zap-entra .7s .9s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes zap-entra{from{opacity:0;transform:translateY(30px)}}
+.zap.fora{opacity:0;visibility:hidden;transform:translateY(30px)}
+.zap span{display:grid;grid-template-columns:0fr;transition:grid-template-columns .5s cubic-bezier(.2,.7,.2,1)}
+.zap b{overflow:hidden;min-width:0;white-space:nowrap;font-family:var(--wide);font-stretch:112%;font-size:15px;font-weight:700;opacity:0;transition:opacity .3s}
+.zap:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+@media(hover:hover){.zap:hover{background:#0033cc}.zap:hover span{grid-template-columns:1fr}.zap:hover b{opacity:1;padding:0 12px 0 6px}}
+.zap:focus-visible span{grid-template-columns:1fr}.zap:focus-visible b{opacity:1;padding:0 12px 0 6px}
+.contato-zap{display:inline-flex;align-items:center;gap:12px;margin-top:22px;color:#fff;font-family:var(--wide);font-stretch:112%;font-size:clamp(19px,1.9vw,24px);font-weight:650;transition:color .2s}.contato-zap svg{color:#5a8aff}.contato-zap:hover{color:#a9c2ff}
+@media(max-width:600px){.zap{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));height:56px;padding:0 15px 0 14px}}
+@media(prefers-reduced-motion:reduce){.zap{animation:none;transition:none}}
+.message-aviso{margin:0 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
