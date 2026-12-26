@@ -47,7 +47,7 @@
 .hero-seven canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .9s}
 .hero-seven.is-ready canvas{opacity:1}
 .hero-seven svg{position:absolute;inset:0;margin:auto;width:80%;height:100%;fill:var(--brand);opacity:.16;transition:opacity .9s}
-.hero-seven.is-ready svg{opacity:0}
+.hero-seven.is-ready svg{opacity:0}.hero-seven.is-loading svg{opacity:.55}.hero-seven.is-loading g:first-child{opacity:.28}
 .hero-seven.is-flat svg{opacity:1}
 
 @media(max-width:760px){

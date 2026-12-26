@@ -1,5 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#060b16"/><meta name="description" content="NEX7: sites, sistemas e inteligência artificial sob medida."/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><title>NEX7 | Tecnologia sob medida</title><script>(function(){try{var t=localStorage.getItem('nex7-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:'dark'}catch(e){}})()</script></head>
-<body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><meta name="theme-color" content="#060b16"/><meta name="description" content="NEX7: sites, sistemas e inteligência artificial sob medida."/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/><title>NEX7 | Tecnologia sob medida</title><script>(function(){try{var t=localStorage.getItem('nex7-theme');document.documentElement.dataset.theme=t==='dark'||t==='light'?t:'dark'}catch(e){}})()</script><style>
+html{background:#060b16}html[data-theme=light]{background:#fbfcff}
+.carrega7{display:grid;place-items:center;min-height:100vh;animation:carrega7-surge .25s .12s both}
+.carrega7 svg{width:92px;fill:#2f66ff}html[data-theme=light] .carrega7 svg{fill:#0040fc}.carrega7 g:first-child{opacity:.2}
+:is(.carrega7,.hero-seven.is-loading) g:last-child polygon{animation:carrega7-barra 1.5s cubic-bezier(.6,0,.2,1) infinite}
+:is(.carrega7,.hero-seven.is-loading) g:last-child polygon:last-child{animation-name:carrega7-perna}
+@keyframes carrega7-surge{from{opacity:0}}
+@keyframes carrega7-barra{0%{clip-path:inset(0 100% 0 0)}40%,78%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+@keyframes carrega7-perna{0%,28%{clip-path:inset(0 0 100% 0)}68%,78%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){:is(.carrega7,.hero-seven.is-loading) g:last-child polygon{animation:none;opacity:.6}}
+</style></head>
+<body><div id="root"><div class="carrega7" role="status" aria-label="Carregando"><svg viewBox="14593.81 0 5808.95 3255.53" aria-hidden="true"><g><polygon points="14593.81,742.75 19603.59,742.75 20402.76,0 15392.98,0"/><polygon points="18126.81,1106.26 17351.75,1106.26 15744.09,3255.53 16902.95,3255.53 18126.81,1632.6"/></g><g><polygon points="14593.81,742.75 19603.59,742.75 20402.76,0 15392.98,0"/><polygon points="18126.81,1106.26 17351.75,1106.26 15744.09,3255.53 16902.95,3255.53 18126.81,1632.6"/></g></svg></div></div><script type="module" src="/src/main.jsx"></script></body>
 </html>
