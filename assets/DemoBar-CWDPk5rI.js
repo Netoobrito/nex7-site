@@ -1,0 +1,1 @@
+import{j as s,a,T as e}from"./index-NPEn1K_t.js";function o({onReset:r}){return s.jsxs("div",{className:"demo-bar",children:[s.jsxs("a",{href:"#projetos",children:[s.jsx(a,{size:16})," Voltar para a NEX7"]}),s.jsxs("div",{children:[r&&s.jsx("button",{onClick:r,children:"Reiniciar"}),s.jsx("span",{children:"Dados fictícios"}),s.jsx(e,{})]})]})}export{o as D};
