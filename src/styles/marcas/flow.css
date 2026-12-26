@@ -1,17 +1,23 @@
-/* NextFlow: três pontos em uma linha */
-.flow{--ac:#0a7285;font-family:Overpass,system-ui,sans-serif}
-:root[data-theme=dark] .flow{--ac:#5cc5d8}
-.flow header{display:flex;justify-content:space-between;align-items:end;gap:40px}.flow h1{font-size:clamp(44px,6.4vw,82px);font-weight:750;letter-spacing:-.06em;line-height:.9}.flow header p{max-width:330px;font-size:17px;line-height:1.4}
-.fl-linha{position:relative;list-style:none;display:flex;justify-content:space-between;margin:clamp(60px,9vw,110px) 0 clamp(54px,7vw,84px);padding:0}
+/* NextFlow na Rota Sul: letra técnica de placa, azul de estrada e a linha do documento */
+.flow{--ac:#0b6470;--bg:#f6f9f9;--soft:#e7efef;--line:#d3dfe0;--text:#0c1f23;--muted:#50656a;--larg:1240px;font-family:Saira,system-ui,sans-serif}
+:root[data-theme=dark] .flow{--ac:#62c8cf;--bg:#0a1416;--soft:#132124;--line:#243639;--text:#ecf6f6;--muted:#94abae;--on:#06191c}
+.fl-capa{position:relative;color:#fff;overflow:hidden;background:#123238}.fl-capa img{display:block;width:100%;height:clamp(380px,43vw,600px);object-fit:cover;object-position:50% 60%}.fl-capa:after{content:"";position:absolute;inset:0;background:linear-gradient(#0a242a59,#0a242a00 35%,#0a242acc)}
+.fl-capa strong{position:absolute;z-index:1;top:30px;left:var(--lado);font-size:28px;font-weight:700;letter-spacing:-.03em;text-transform:uppercase;font-style:normal}.fl-capa small{margin-left:10px;font-size:16px;font-weight:400;letter-spacing:0;text-transform:none}
+.fl-capa h1{position:absolute;z-index:1;left:var(--lado);bottom:clamp(28px,4vw,52px);max-width:11em;font-size:clamp(42px,6.6vw,92px);font-weight:600;line-height:.94;letter-spacing:-.045em;text-wrap:balance;color:#fff}
+.flow main{padding-top:clamp(48px,6vw,84px);padding-bottom:36px}
+.fl-linha{position:relative;list-style:none;display:flex;justify-content:space-between;margin:0 0 clamp(52px,7vw,90px);padding:0}
 .fl-linha:before,.fl-linha:after{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:var(--line)}.fl-linha:after{background:var(--ac);transform:scaleX(var(--p));transform-origin:0 0;transition:transform .7s cubic-bezier(.5,0,.2,1)}
 .fl-linha li{position:relative;z-index:1;padding-top:34px;color:var(--muted)}.fl-linha li:nth-child(2){text-align:center}.fl-linha li:last-child{text-align:right}
 .fl-linha li:before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line),0 0 0 8px var(--bg);transition:background .3s .25s,box-shadow .3s .25s}.fl-linha li:nth-child(2):before{left:calc(50% - 8px)}.fl-linha li:last-child:before{left:auto;right:0}
 .fl-linha .ok:before{background:var(--ac);box-shadow:inset 0 0 0 2px var(--ac),0 0 0 8px var(--bg)}.fl-linha.parou li:nth-child(2):before{background:var(--bg)}
-.fl-linha b{display:block;font-size:24px;font-weight:600;letter-spacing:-.03em;color:var(--text);line-height:1.2}.fl-linha span{font-size:15px}
-.flow form{display:grid;grid-template-columns:1.3fr 1.2fr 1.1fr auto auto;gap:28px;align-items:end}.flow form p{grid-column:1/-1;min-height:26px}
+.fl-linha b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;color:var(--text);line-height:1.2}
+.flow h2{font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.04em;line-height:1.05}
+.fl-entrada{display:grid;grid-template-columns:1fr 1.15fr;background:var(--soft)}.fl-entrada img{display:block;width:100%;height:100%;max-height:560px;object-fit:cover}
+.flow form{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px;align-content:center;align-items:end;padding:clamp(28px,4.5vw,64px)}.flow form :is(h2,p){grid-column:1/-1}.flow form p{min-height:26px;color:var(--ac)}.flow form :is(input,select){border-color:color-mix(in srgb,var(--muted) 45%,transparent)}
 .flow .fl-anexo{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--text)}.flow .fl-anexo input{width:18px;min-height:18px;height:18px;accent-color:var(--ac)}
-.flow .bt{padding-top:3px}
-.flow section{padding-top:56px}.flow section>div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:10px}.flow section>div span{display:flex;gap:24px}.flow h2{font-size:22px;font-weight:600}
-.flow section li{display:grid;grid-template-columns:1.5fr 1.2fr 1.2fr .8fr 90px;gap:20px;align-items:center;min-height:62px;border-top:1px solid var(--line);color:var(--muted)}.flow section li b{font-weight:600;color:var(--text);overflow-wrap:anywhere}.flow section li>:last-child{text-align:right}.flow section li .lk{color:var(--ac);font-weight:600}
-@media(max-width:900px){.flow form{grid-template-columns:1fr 1fr}.flow form label:nth-of-type(-n+2){grid-column:auto}}
-@media(max-width:640px){.flow header{display:block}.flow header p{margin-top:14px}.fl-linha b{font-size:19px}.fl-linha span{display:none}.flow form{gap:20px}.flow section li{grid-template-columns:1fr auto;gap:0 14px;padding:13px 0}.flow section li b{grid-column:1}.flow section li>:last-child{grid-column:2;grid-row:1/3}.flow section li span:nth-child(3),.flow section li span:nth-child(4){display:none}.flow section>div{flex-wrap:wrap}}
+.flow .bt{border-radius:2px;justify-self:start;min-width:150px}
+.flow main>section{padding-top:clamp(60px,7vw,96px)}.flow main>section>div{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:18px}.flow main>section>div span{display:flex;gap:24px}
+.flow main>section li{display:grid;grid-template-columns:1.3fr 1.2fr 1.2fr .8fr 90px;gap:20px;align-items:center;min-height:62px;border-top:1px solid var(--line);color:var(--muted)}.flow main>section li b{font-weight:600;color:var(--text);overflow-wrap:anywhere}.flow main>section li>:last-child{text-align:right}.flow main>section li .lk{color:var(--ac);font-weight:600}
+.flow footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:860px){.fl-entrada{grid-template-columns:1fr}.fl-entrada img{height:220px}}
+@media(max-width:640px){.fl-capa strong{top:22px}.fl-linha b{font-size:20px}.fl-linha span{display:none}.flow form{gap:20px}.flow main>section li{grid-template-columns:1fr auto;gap:0 14px;padding:13px 0}.flow main>section li b{grid-column:1}.flow main>section li>:last-child{grid-column:2;grid-row:1/3}.flow main>section li span:nth-child(3),.flow main>section li span:nth-child(4){display:none}.flow main>section>div{flex-wrap:wrap}}

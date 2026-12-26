@@ -1,9 +1,11 @@
 /* A letra de cada projeto. O navegador só baixa as que a tela usa. */
 @font-face{font-family:'Newsreader';src:url('@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:'Figtree';src:url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
-@font-face{font-family:'Outfit';src:url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Instrument';src:url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:'JetBrains';src:url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');font-weight:100 800;font-display:swap}
-@font-face{font-family:'Manrope';src:url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
-@font-face{font-family:'Rubik';src:url('@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
-@font-face{font-family:'Overpass';src:url('@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Sofia';src:url('@fontsource-variable/sofia-sans/files/sofia-sans-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Sofia Extra';src:url('@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Bricolage';src:url('@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Jost';src:url('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Fraunces';src:url('@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Nunito';src:url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:'Saira';src:url('@fontsource-variable/saira/files/saira-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-display:swap}

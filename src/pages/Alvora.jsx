@@ -6,9 +6,6 @@ import apresentacao from '../assets/fotos/alvora-apresentacao.webp';
 import estrategia from '../assets/fotos/alvora-estrategia.webp';
 import comercial from '../assets/fotos/alvora-comercial.webp';
 import operacao from '../assets/fotos/alvora-operacao.webp';
-import helena from '../assets/fotos/alvora-helena.webp';
-import rafael from '../assets/fotos/alvora-rafael.webp';
-import camila from '../assets/fotos/alvora-camila.webp';
 import '../styles/marcas/alvora.css';
 
 const servicos=[
@@ -21,18 +18,13 @@ const etapas=[
  ['Plano de ação','Você recebe prioridades claras, com responsáveis e prazos combinados com a sua equipe.'],
  ['Evolução','Encontros periódicos para acompanhar os resultados e ajustar o que for preciso.'],
 ];
-const equipe=[
- ['Helena Duarte','Estratégia',helena],
- ['Rafael Moura','Gestão comercial',rafael],
- ['Camila Nunes','Operações',camila],
-];
 const duvidas=[
  ['Para quais empresas a Alvora trabalha?','Pequenas e médias empresas de diferentes segmentos.'],
  ['Como funciona o primeiro contato?','Você apresenta sua necessidade e marcamos uma conversa para entender o cenário antes de elaborar a proposta.'],
  ['A consultoria é presencial?','Pode ser presencial ou remota, conforme o serviço e a disponibilidade da empresa.'],
  ['Qual é o investimento?','O escopo e o valor são definidos após a conversa. Nenhum serviço é contratado nesta demonstração.'],
 ];
-const menu=[['Serviços','al-servicos'],['Como trabalhamos','al-metodo'],['Equipe','al-equipe'],['Dúvidas','al-duvidas']];
+const menu=[['Serviços','al-servicos'],['Como trabalhamos','al-metodo'],['Dúvidas','al-duvidas']];
 const ir=id=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});
 
 export default function Alvora(){
@@ -56,9 +48,6 @@ export default function Alvora(){
      <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 188C230 186 300 160 480 128S780 60 1000 8"/></svg>
      <ol>{etapas.map(([n,t])=><li key={n}><h3>{n}</h3><p>{t}</p></li>)}</ol></div>
    </section>
-
-   <section className="al-equipe" id="al-equipe"><div><h2>Quem vai estar com você</h2><p>Cada projeto tem um responsável do começo ao fim. É com essa pessoa que você fala.</p></div>
-    <ul>{equipe.map(([n,c,f])=><li key={n}><img src={f} width="640" height="760" alt={'Retrato de '+n} loading="lazy"/><h3>{n}</h3><p>{c}</p></li>)}</ul></section>
 
    <section className="al-dupla" id="al-duvidas"><h2>Dúvidas frequentes</h2><div>{duvidas.map(([p,r])=><details key={p}><summary>{p}</summary><p>{r}</p></details>)}</div></section>
   </main>

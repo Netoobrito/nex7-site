@@ -18,8 +18,6 @@
 .al-metodo{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(36px,6vw,90px);align-items:center;padding-top:clamp(80px,10vw,140px)}.al-metodo img{border-radius:6px;height:auto;aspect-ratio:11/12}
 .al-metodo svg{display:block;width:100%;height:92px;margin:26px 0 0;overflow:visible}.al-metodo path{fill:none;stroke:var(--ac);stroke-width:2;vector-effect:non-scaling-stroke}
 .al-metodo ol{list-style:none;margin:0;padding:0}.al-metodo li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
-.al-equipe{display:grid;grid-template-columns:1fr 2.5fr;gap:48px;padding:clamp(80px,10vw,140px) 0}.al-equipe h2{font-size:clamp(32px,3.4vw,44px)}.al-equipe>div p{margin-top:18px}
-.al-equipe ul{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.al-equipe img{aspect-ratio:5/6;height:auto;border-radius:6px;margin-bottom:16px}
 .al-dupla{display:grid;grid-template-columns:1fr 2.5fr;gap:48px;padding:52px 0 clamp(80px,9vw,120px);border-top:1px solid var(--line)}.al-dupla h2{font-size:clamp(32px,3.4vw,44px)}
 .alvora details{border-bottom:1px solid var(--line)}.alvora summary{display:flex;justify-content:space-between;gap:20px;padding:19px 0;cursor:pointer;font-size:18px;list-style:none}.alvora summary::-webkit-details-marker{display:none}.alvora details:first-child summary{padding-top:6px}.alvora details p{padding:0 0 22px;max-width:580px}
 .alvora summary:after{content:"+";color:var(--ac);font-weight:300;font-size:24px;line-height:1;transition:rotate .25s}.alvora details[open] summary:after{rotate:45deg}
@@ -27,6 +25,6 @@
 .al-contato>div p{margin-top:20px;font-size:18px;color:var(--muted);max-width:440px}
 .alvora form{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px;align-content:start}.alvora form .tudo{grid-column:1/-1}.alvora form .bt{justify-self:start}.alvora form>p{align-self:center;color:var(--muted)}
 .alvora footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding:34px var(--lado);color:var(--muted);font-size:14px}
-@media(max-width:860px){.alvora header{grid-template-columns:1fr auto;min-height:80px}.alvora header nav{display:none}.al-topo,.al-metodo,.al-equipe,.al-dupla,.al-contato{grid-template-columns:1fr;gap:30px}.al-topo{gap:20px}.al-metodo img{aspect-ratio:4/3}.al-servicos>div{grid-template-columns:1fr;gap:44px;margin-top:32px}.al-equipe ul{gap:16px}}
-@media(max-width:600px){.al-capa{margin:0 -24px;border-radius:0}.al-equipe ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px;scroll-padding:24px;scrollbar-width:none}.al-equipe li{flex:0 0 66%;scroll-snap-align:start}.al-metodo li{grid-template-columns:1fr;gap:4px}}
+@media(max-width:860px){.alvora header{grid-template-columns:1fr auto;min-height:80px}.alvora header nav{display:none}.al-topo,.al-metodo,.al-dupla,.al-contato{grid-template-columns:1fr;gap:30px}.al-topo{gap:20px}.al-metodo img{aspect-ratio:4/3}.al-servicos>div{grid-template-columns:1fr;gap:44px;margin-top:32px}}
+@media(max-width:600px){.al-capa{margin:0 -24px;border-radius:0}.al-metodo li{grid-template-columns:1fr;gap:4px}}
 @media(max-width:480px){.alvora form{grid-template-columns:1fr}}
