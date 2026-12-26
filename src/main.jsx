@@ -14,4 +14,5 @@ for(const tipo of ['load','error'])document.addEventListener(tipo,e=>{if(e.targe
 const montar=()=>createRoot(document.getElementById('root')).render(<ThemeProvider><App/></ThemeProvider>);
 // No site publicado o estilo chega sem travar a tela (vite.config.js): só monta depois dele.
 const estilo=document.getElementById('estilo');
-if(estilo&&estilo.media!=='all'){for(const tipo of ['load','error'])estilo.addEventListener(tipo,montar,{once:true})}else montar();
+const ligar=()=>{estilo.media='all';montar()};
+if(!estilo)montar();else if(estilo.sheet)ligar();else for(const tipo of ['load','error'])estilo.addEventListener(tipo,ligar,{once:true});
